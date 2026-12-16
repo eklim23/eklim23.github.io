@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { castleSlots, HALF, type Slot } from './castle-plan';
+import { castleSlots, type Slot } from './castle-plan';
 
 export interface BrickLink {
   href: string;
@@ -60,6 +60,7 @@ export class Castle {
   private camera = new THREE.PerspectiveCamera(32, 1, 0.1, 300);
   private pivot = new THREE.Group();
   private bricks: Brick[] = [];
+  private half = 8;
   private raycaster = new THREE.Raycaster();
   private pointer = new THREE.Vector2(9, 9);
   private pointerActive = false;
@@ -95,20 +96,24 @@ export class Castle {
     key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048);
     key.shadow.bias = -0.0005;
-    Object.assign(key.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 70 });
+    // 성벽이 늘면 바닥판, 그림자 범위, 카메라 거리를 가장 바깥 성벽에 맞춘다
+    const slots = castleSlots(links.length);
+    this.half = Math.max(...slots.map((s) => Math.max(-s.x, s.x + s.w, -s.z, s.z + s.d)));
+    const r = this.half + 6;
+    Object.assign(key.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 1, far: 40 + r * 2 });
+    key.position.multiplyScalar(r / 14);
     this.scene.add(key);
     this.scene.add(this.pivot);
 
     // 바닥판(초록 베이스플레이트 대신 어두운 판)
     const base = new THREE.Mesh(
-      new RoundedBoxGeometry(2 * HALF + 4, 0.4, 2 * HALF + 4, 2, 0.15),
+      new RoundedBoxGeometry(2 * this.half + 4, 0.4, 2 * this.half + 4, 2, 0.15),
       new THREE.MeshPhysicalMaterial({ color: '#2a2c36', roughness: 0.6 }),
     );
     base.position.y = -0.2;
     base.receiveShadow = true;
     this.pivot.add(base);
 
-    const slots = castleSlots(links.length);
     const stud = studGeometry();
     const geos = new Map<string, THREE.BufferGeometry>();
     const geo = (s: Slot) => {
@@ -172,7 +177,7 @@ export class Castle {
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     // 성 전체(지름 약 26, 높이 약 15)가 들어오도록 거리를 잡는다. 세로 화면이면 더 물러난다.
-    const dist = 42 / Math.min(1, this.camera.aspect * 0.85);
+    const dist = ((42 * (this.half + 4)) / 12) / Math.min(1, this.camera.aspect * 0.85);
     this.camera.position.set(0, dist * 0.55, dist);
     this.camera.lookAt(0, 4, 0);
     this.camera.updateProjectionMatrix();

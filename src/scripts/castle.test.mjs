@@ -10,7 +10,7 @@ const cells = (s) => {
 };
 
 test('castle slots do not overlap and are supported', () => {
-  const slots = castleSlots(300);
+  const slots = castleSlots(1000);
   const taken = new Set();
   for (const s of slots) for (const c of cells(s)) {
     assert.ok(!taken.has(c), `겹침 ${c}`);
@@ -25,5 +25,7 @@ test('castle slots do not overlap and are supported', () => {
     assert.ok(below, `떠 있음 ${JSON.stringify(s)}`);
   }
   assert.ok(slots.length > 150, `칸 ${slots.length}`);
-  assert.ok(castleSlots(400).length >= 400);
+  assert.ok(castleSlots(1000).length >= 1000);
+  // 첫 성은 바깥 성벽이 생겨도 그대로다
+  assert.deepEqual(castleSlots(1000).slice(0, castleSlots().length), castleSlots());
 });
