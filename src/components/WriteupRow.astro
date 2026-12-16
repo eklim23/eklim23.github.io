@@ -1,25 +1,85 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { categories } from '../data/site';
-import { formatDate, pad } from '../data/content';
+import { formatDate, postHref, tagHref } from '../data/content';
 
 interface Props {
   entry: CollectionEntry<'writeups'>;
-  index: number;
 }
-const { entry, index } = Astro.props;
-const { title, platform, category, level, date, draft } = entry.data;
-const hasLevel = level !== undefined && level !== null && level !== '';
+const { entry } = Astro.props;
+const { title, description, date, tags, topic, draft } = entry.data;
 ---
 
-<li class="row" data-category={category} data-reveal>
-  <a href={`/writeups/${entry.id}/`}>
-    <span class="row-index">{pad(index + 1)}</span>
-    <span class="row-title title-kr">{title}{draft && ' (draft)'}</span>
-    <span class="row-meta">
-      <span class="chip">{categories[category]}</span>
-      <span>{platform}{hasLevel && ` · Lv.${level}`}</span>
-      <span>{formatDate(date)}</span>
-    </span>
+<li class="post-row" data-post={entry.id} data-topic={topic} data-tags={JSON.stringify(tags)}>
+  <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date).slice(5)}</time>
+  <a class="post-link" href={postHref(entry.id)}>
+    <strong>{title}{draft && ' (임시 글)'}</strong>
+    {description && <span>{description}</span>}
   </a>
+  {tags.length > 0 && (
+    <ul class="post-tags" aria-label="태그">
+      {[...new Set(tags)].map((tag) => <li><a href={tagHref(tag)} data-post-tag={tag}>{tag}</a></li>)}
+    </ul>
+  )}
 </li>
+
+<style>
+  .post-row {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr) minmax(0, 27%);
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e7e6e3;
+  }
+  .post-row[hidden] {
+    display: none;
+  }
+  time,
+  .post-link span {
+    font-size: 14px;
+    color: #696762;
+  }
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+  .post-link {
+    min-width: 0;
+  }
+  .post-link span {
+    display: block;
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .post-link:hover strong,
+  .post-tags a:hover {
+    text-decoration: underline;
+  }
+  .post-tags {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .post-tags a {
+    display: inline-block;
+    padding: 1px 9px;
+    border-radius: 999px;
+    background: #eeedeb;
+    font-size: 12px;
+  }
+  @media (max-width: 600px) {
+    .post-row {
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 6px 8px;
+    }
+    .post-tags {
+      grid-column: 2;
+      justify-content: flex-start;
+    }
+  }
+</style>

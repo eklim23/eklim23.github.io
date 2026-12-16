@@ -1,0 +1,49 @@
+---
+import { render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import { categories, topics } from '../../data/site';
+import { getWriteups, formatDate, postHref } from '../../data/content';
+import { markdownText } from '../../data/markdown-text';
+
+export async function getStaticPaths() {
+  const all = await getWriteups();
+  const byTopic = Map.groupBy(all, (entry) => entry.data.topic);
+  return all.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      newer: all[i - 1],
+      older: all[i + 1],
+      related: byTopic.get(entry.data.topic)!.filter((post) => post.id !== entry.id).slice(0, 4),
+    },
+  }));
+}
+
+const { entry, newer, older, related } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const topic = topics[d.topic];
+const minutes = Math.max(1, Math.ceil(Array.from(markdownText(entry.body)).length / 500));
+
+const meta = [
+  { label: '주제', value: topic.label, soft: topic.soft },
+  { label: 'Platform', value: d.platform, href: d.link ?? undefined },
+  ...(d.topic === 'ctf' ? [{ label: 'Category', value: categories[d.category] }] : []),
+  ...(d.level != null && d.level !== '' ? [{ label: 'Level', value: String(d.level) }] : []),
+  { label: 'Date', value: `${formatDate(d.date)} · ${minutes}분 읽기` },
+  ...(d.tags.length ? [{ label: 'Tags', value: d.tags }] : []),
+];
+---
+
+<Article
+  title={d.title}
+  description={d.description ?? undefined}
+  meta={meta}
+  headings={headings}
+  back="/posts/"
+  related={related.map((post) => ({ href: postHref(post.id), title: post.data.title }))}
+  prev={older && { href: postHref(older.id), title: older.data.title }}
+  next={newer && { href: postHref(newer.id), title: newer.data.title }}
+>
+  <Content />
+</Article>

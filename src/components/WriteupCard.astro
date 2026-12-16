@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { categories } from '../data/site';
-import { formatDate, pad } from '../data/content';
+import { formatDate, pad, postHref } from '../data/content';
 
 interface Props {
   entry: CollectionEntry<'writeups'>;
@@ -13,7 +13,7 @@ const tones = { web: 'blue', pwn: 'dark', rev: 'light', crypto: 'white', forensi
 ---
 
 <article class="card" data-reveal data-delay={(index % 2) * 0.1}>
-  <a href={`/writeups/${entry.id}/`}>
+  <a href={postHref(entry.id)}>
     <div class="card-tile" data-tone={tones[category]}>
       <div class="card-tile-inner">
         <div class="label" style="display:flex;justify-content:space-between">

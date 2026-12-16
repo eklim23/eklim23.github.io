@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type Lenis from 'lenis';
+import { initPostFilters } from './post-filters';
 
 interface Ctx {
   lenis: Lenis;
@@ -178,40 +179,8 @@ export function initPage({ lenis, reduced }: Ctx) {
     updateToc();
   }
 
-  // 라이트업 카테고리 필터
-  const filterRoot = document.querySelector<HTMLElement>('[data-filter-root]');
-  if (filterRoot) {
-    const buttons = filterRoot.querySelectorAll<HTMLButtonElement>('[data-filter]');
-    const rows = document.querySelectorAll<HTMLElement>('[data-category]');
-    const counter = document.querySelector<HTMLElement>('[data-filter-count]');
-    const apply = (cat: string, animate: boolean) => {
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === cat)));
-      const shown: HTMLElement[] = [];
-      rows.forEach((r) => {
-        const match = cat === 'all' || r.dataset.category === cat;
-        r.hidden = !match;
-        if (match) shown.push(r);
-      });
-      if (counter) counter.textContent = String(shown.length).padStart(2, '0');
-      if (animate && !reduced) {
-        gsap.fromTo(shown, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.04, ease: 'power3.out' });
-      }
-      ScrollTrigger.refresh();
-      lenis.resize();
-    };
-    buttons.forEach((b) =>
-      b.addEventListener('click', () => {
-        const cat = b.dataset.filter!;
-        const url = new URL(location.href);
-        if (cat === 'all') url.searchParams.delete('c');
-        else url.searchParams.set('c', cat);
-        history.replaceState(history.state, '', url);
-        apply(cat, true);
-      }),
-    );
-    const initial = new URL(location.href).searchParams.get('c');
-    if (initial && [...buttons].some((b) => b.dataset.filter === initial)) apply(initial, false);
-  }
+  const posts = document.querySelector<HTMLElement>('[data-posts]');
+  if (posts) cleanups.push(initPostFilters(posts));
 
   // 2단계: 등장 애니메이션과 스크롤 연동
   const play = () => {

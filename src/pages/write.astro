@@ -351,6 +351,13 @@
     color: #fff;
     background: #91918e;
   }
+  .topic-dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    margin-inline: 5px;
+    border-radius: 50%;
+  }
   .side-foot {
     margin-top: auto;
     display: flex;
@@ -559,6 +566,15 @@
     color: #fff;
     background: var(--c, var(--text));
   }
+  .topic-chip,
+  .topic-chip[aria-pressed='true'] {
+    color: var(--text);
+    background: var(--soft);
+  }
+  .topic-chip[aria-pressed='true'] {
+    box-shadow: inset 0 -2px var(--c);
+    font-weight: 650;
+  }
   .toggle {
     display: flex;
     align-items: center;
@@ -585,9 +601,6 @@
   }
   [data-cat='misc'] {
     --c: #787774;
-  }
-  .cat[data-cat] {
-    background: var(--c);
   }
 
   /* ---------- 편집기 (Milkdown Crepe) ---------- */

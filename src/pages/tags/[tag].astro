@@ -1,0 +1,17 @@
+---
+import PostIndex from '../../layouts/PostIndex.astro';
+import WriteupList from '../../components/WriteupList.astro';
+import { getWriteups, groupByTag } from '../../data/content';
+
+export async function getStaticPaths() {
+  return [...groupByTag(await getWriteups())].map(([tag, posts]) => ({
+    params: { tag },
+    props: { tag, posts },
+  }));
+}
+const { tag, posts } = Astro.props;
+---
+
+<PostIndex title={tag} back={{ href: '/tags/', label: '태그' }}>
+  <WriteupList posts={posts} />
+</PostIndex>

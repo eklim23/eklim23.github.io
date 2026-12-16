@@ -1,5 +1,6 @@
 import { Crepe } from '@milkdown/crepe';
 import { insert } from '@milkdown/kit/utils';
+import { categories, topics, type Topic } from '../../data/site';
 import {
   CONTENT,
   checkToken,
@@ -19,15 +20,10 @@ import { deleteImage, getImage, listDrafts, loadDraft, putImage, removeDraft, sa
 const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-const CATEGORIES: [string, string][] = [
-  ['web', 'Web'],
-  ['pwn', 'Pwnable'],
-  ['rev', 'Reversing'],
-  ['crypto', 'Crypto'],
-  ['forensics', 'Forensics'],
-  ['misc', 'Misc'],
-];
 const KIND_LABEL: Record<Kind, string> = { writeups: '라이트업', projects: '프로젝트' };
+const PUBLIC_DIR: Record<Kind, string> = { writeups: '/posts/', projects: '/projects/' };
+const publicHref = (kind: Kind, slug: string) => `${PUBLIC_DIR[kind]}${slug}/`;
+const topicKey = (value: string): Topic => Object.hasOwn(topics, value) ? value as Topic : 'etc';
 const NEW_BODY: Record<Kind, string> = {
   writeups: '## 문제\n\n\n\n## 분석\n\n\n\n## 풀이\n\n\n\n## 정리\n\n',
   projects: '## 개요\n\n\n\n## 구조\n\n\n\n## 구현\n\n\n\n## 정리\n\n',
@@ -133,7 +129,7 @@ function renderList() {
           const active = cur && cur.kind === it.kind && cur.id === it.id ? ' is-active' : '';
           const icon =
             kind === 'writeups'
-              ? `<span class="cat" data-cat="${esc(it.meta.category)}">${esc(it.meta.category.slice(0, 1).toUpperCase())}</span>`
+              ? `<span class="topic-dot" style="background:${topics[topicKey(it.meta.topic)].color}" aria-hidden="true"></span>`
               : `<span class="cat">P</span>`;
           const badge = it.local
             ? '<span class="badge badge-local">게시 안 됨</span>'
@@ -239,9 +235,9 @@ function renderTopbar() {
   $('[data-publish]').textContent = published ? '업데이트' : '게시';
   const link = $<HTMLAnchorElement>('[data-view-link]');
   link.hidden = !cur.repo;
-  link.href = `/${cur.kind}/${cur.id}/`;
+  const href = publicHref(cur.kind, cur.id);
+  link.href = href;
   $('[data-revert]').hidden = !cur.repo;
-  const href = `/${cur.kind}/${cur.id}/`;
   if (!busy)
     setStatus(
       cur.dirty ? '게시 안 된 변경 있음' : deployNote?.href === href ? deployNote.html : cur.repo ? '저장됨' : '',
@@ -249,6 +245,7 @@ function renderTopbar() {
 }
 
 const ICON: Record<string, string> = {
+  topic: '◉',
   category: '◉',
   platform: '⌂',
   level: '#',
@@ -268,8 +265,8 @@ const ICON: Record<string, string> = {
 function renderProps() {
   if (!cur) return;
   const m = cur.meta;
-  const row = (key: string, label: string, control: string) =>
-    `<div class="prop"><span class="prop-label"><i>${ICON[key]}</i>${label}</span>${control}</div>`;
+  const row = (key: string, label: string, control: string, hidden = false) =>
+    `<div class="prop" ${hidden ? 'hidden' : ''}><span class="prop-label"><i>${ICON[key]}</i>${label}</span>${control}</div>`;
   const text = (key: keyof Meta, placeholder: string, type = 'text') =>
     `<input type="${type}" data-prop="${key}" value="${esc(String(m[key] ?? ''))}" placeholder="${placeholder}" />`;
   const listInput = (key: 'tags' | 'stack', placeholder: string) =>
@@ -278,17 +275,23 @@ function renderProps() {
   const slugRow = row(
     'slug',
     '주소',
-    `<div class="prop-slug">/${cur.kind}/<input type="text" data-slug value="${esc(cur.repo ? cur.id : cur.slugInput)}" placeholder="${esc(makeSlugPreview())}" ${cur.repo ? 'disabled title="게시한 글의 주소는 바꿀 수 없습니다"' : ''} /></div>`,
+    `<div class="prop-slug">${PUBLIC_DIR[cur.kind]}<input type="text" data-slug value="${esc(cur.repo ? cur.id : cur.slugInput)}" placeholder="${esc(makeSlugPreview())}" ${cur.repo ? 'disabled title="게시한 글의 주소는 바꿀 수 없습니다"' : ''} /></div>`,
   );
 
   let html = '';
   if (cur.kind === 'writeups') {
-    const chips = CATEGORIES.map(
+    const topic = topicKey(m.topic);
+    const topicChips = Object.entries(topics).map(
+      ([key, { label, color, soft }]) =>
+        `<button type="button" class="chip-opt topic-chip" data-topic="${key}" style="--c:${color};--soft:${soft}" aria-pressed="${topic === key}">${label}</button>`,
+    ).join('');
+    const chips = Object.entries(categories).map(
       ([k, label]) =>
         `<button type="button" class="chip-opt" data-cat="${k}" data-category="${k}" aria-pressed="${m.category === k}">${label}</button>`,
     ).join('');
     html =
-      row('category', '분야', `<div class="chips">${chips}</div>`) +
+      row('topic', '주제', `<div class="chips" role="group" aria-label="주제">${topicChips}</div>`) +
+      row('category', '분야', `<div class="chips" role="group" aria-label="분야">${chips}</div>`, topic !== 'ctf') +
       row('platform', '플랫폼', text('platform', 'Dreamhack')) +
       row('level', '레벨', text('level', '비어 있음')) +
       row('date', '날짜', text('date', '', 'date')) +
@@ -359,13 +362,19 @@ $('[data-props]').addEventListener('input', (e) => {
 });
 
 $('[data-props]').addEventListener('click', (e) => {
-  const chip = (e.target as HTMLElement).closest<HTMLElement>('[data-category]');
+  const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-topic], [data-category]');
   if (!chip || !cur) return;
-  cur.meta.category = chip.dataset.category!;
-  document
-    .querySelectorAll<HTMLElement>('[data-category]')
+  if (chip.dataset.topic) {
+    cur.meta.topic = chip.dataset.topic;
+    $('[data-category]').closest<HTMLElement>('.prop')!.hidden = cur.meta.topic !== 'ctf';
+  } else {
+    cur.meta.category = chip.dataset.category!;
+  }
+  chip.parentElement!
+    .querySelectorAll('button')
     .forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
   changed();
+  if (chip.dataset.topic) renderList();
 });
 
 // ---------- 본문 편집기 ----------
@@ -527,7 +536,7 @@ async function publish(asDraft: boolean) {
     return;
   }
   if (!c.repo && items.some((it) => it.kind === c.kind && it.id === slug && it.repo)) {
-    toast(`이미 있는 주소예요: /${c.kind}/${slug}/`);
+    toast(`이미 있는 주소예요: ${publicHref(c.kind, slug)}`);
     return;
   }
 
@@ -568,7 +577,7 @@ async function publish(asDraft: boolean) {
       renderTopbar();
       renderList();
     }
-    watchDeploy(sha, asDraft, `/${c.kind}/${slug}/`);
+    watchDeploy(sha, asDraft, publicHref(c.kind, slug));
   } catch (ex) {
     busy = false;
     setStatus('');
@@ -582,7 +591,7 @@ async function publish(asDraft: boolean) {
 async function watchDeploy(sha: string, asDraft: boolean, href: string) {
   const note = (html: string) => {
     deployNote = { href, html };
-    if (cur && !cur.dirty && `/${cur.kind}/${cur.id}/` === href) setStatus(html);
+    if (cur && !cur.dirty && publicHref(cur.kind, cur.id) === href) setStatus(html);
   };
   note(asDraft ? 'GitHub에 임시 저장됨' : '게시됨 · 사이트 반영 중… (1~2분)');
   if (asDraft) return;
