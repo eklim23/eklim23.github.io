@@ -672,143 +672,134 @@ button {
 }
 
 /* ---------- 본문 (마크다운) ---------- */
+html.reading-page,
+.reading-page body {
+  background: var(--surface);
+}
 .prose {
-  font-size: 17px;
-  line-height: 1.85;
-  max-width: 72ch;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
+  font-size: 16px;
+  line-height: 1.65;
 }
-.prose > * + * {
-  margin-top: 1.2em;
+.prose :where(p, ul, ol, pre, blockquote, hr) {
+  margin: 0;
 }
-.prose h2,
-.prose h3,
-.prose h4 {
-  font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.02em;
+.prose > * + *,
+.prose blockquote > * + *,
+.prose .callout > * + * {
+  margin-top: 0.65em;
+}
+.prose :is(h2, h3, h4) {
+  font-weight: 700;
   line-height: 1.25;
   scroll-margin-top: 120px;
+  margin: 0;
 }
 .prose h2 {
-  font-size: 30px;
-  margin-top: 2.2em;
-  padding-top: 0.8em;
-  border-top: 1px solid var(--line);
+  font-size: 1.5em;
 }
 .prose h3 {
-  font-size: 22px;
-  margin-top: 1.8em;
+  font-size: 1.25em;
 }
-.prose p,
+.prose :is(h2, h3, h4):not(:first-child) {
+  margin-top: 1.5em;
+}
+.prose :is(h2, h3, h4) + * {
+  margin-top: 0.5em;
+}
 .prose ul,
 .prose ol {
-  margin-bottom: 0;
+  padding-left: 1.5em;
 }
 .prose a {
-  color: var(--accent);
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
-  transition: background-size 0.4s var(--ease);
-}
-.prose a:hover {
-  background-size: 0 1px;
-  background-position: 100% 100%;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 .prose blockquote {
-  margin-left: 0;
-  padding: 4px 0 4px 20px;
-  border-left: 2px solid var(--accent);
-  color: var(--muted);
+  padding-left: 14px;
+  border-left: 3px solid #222;
 }
 .prose :not(pre) > code {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  padding: 0.15em 0.4em;
-  border-radius: 6px;
-  background: var(--surface-2);
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  background: #f1f0ee;
+  color: #b72e38;
 }
 .prose pre {
-  position: relative;
   font-family: var(--font-mono);
   font-size: 14px;
-  line-height: 1.7;
-  padding: 22px 24px;
-  border-radius: 14px;
-  background: var(--window) !important;
+  line-height: 1.6;
+  padding: 14px 16px;
+  border-radius: 4px;
+  background: #f7f6f3 !important;
   overflow-x: auto;
 }
 .prose pre code {
   font-family: inherit;
 }
+.prose .code-block {
+  position: relative;
+}
+.prose .code-block pre {
+  padding-top: 40px;
+}
+.prose .copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 9px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border-radius: 4px;
+  color: #53514d;
+  background: #eae8e3;
+}
 .prose img {
-  border-radius: 12px;
+  height: auto;
+  border-radius: 4px;
+}
+.prose .table-scroll {
+  overflow-x: auto;
 }
 .prose table {
   width: 100%;
   border-collapse: collapse;
   font-size: 15px;
+  overflow-wrap: normal;
 }
 .prose th,
 .prose td {
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
+  padding: 6px 10px;
+  border: 1px solid #deddd9;
+}
+.prose th {
+  background: #f4f3f1;
 }
 .prose hr {
   border: 0;
   height: 1px;
-  background: var(--line);
+  background: #e7e6e3;
 }
-.copy-btn {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 4px 10px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  border-radius: 6px;
-  color: #c9cbd6;
-  background: rgba(255, 255, 255, 0.08);
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-.prose pre:hover .copy-btn,
-.copy-btn:focus-visible {
-  opacity: 1;
-}
-
-/* 강조 상자: > [!NOTE] / [!TIP] / [!IMPORTANT] / [!WARNING] / [!CAUTION] */
 .prose .callout {
-  --c: var(--accent);
-  padding: 16px 20px;
-  border-left: 3px solid var(--c);
-  border-radius: 12px;
-  background: var(--surface);
-}
-.prose .callout > * + * {
-  margin-top: 0.6em;
+  padding: 12px 16px;
+  border-radius: 4px;
+  background: #f1f0ee;
 }
 .prose .callout-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--c);
+  font-weight: 700;
 }
 .prose .callout-tip {
-  --c: #0f9d74;
+  background: #edf5fc;
 }
 .prose .callout-important {
-  --c: #8b4dff;
+  background: #e7f0fb;
 }
 .prose .callout-warning {
-  --c: #d98400;
+  background: #fff6da;
 }
 .prose .callout-caution {
-  --c: #e0413a;
+  background: #fceceb;
 }
 
 @media (prefers-reduced-motion: reduce) {

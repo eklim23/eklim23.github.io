@@ -48,10 +48,10 @@ function split(el: HTMLElement, mode: 'words' | 'chars') {
 
 export function initPage({ lenis, reduced }: Ctx) {
   const cleanups: (() => void)[] = [];
-  const on = <K extends keyof HTMLElementEventMap>(
+  const on = <K extends keyof WindowEventMap>(
     el: HTMLElement | Window,
     type: K,
-    fn: (e: HTMLElementEventMap[K]) => void,
+    fn: (e: WindowEventMap[K]) => void,
   ) => {
     el.addEventListener(type, fn as EventListener);
     cleanups.push(() => el.removeEventListener(type, fn as EventListener));
@@ -150,35 +150,32 @@ export function initPage({ lenis, reduced }: Ctx) {
       }
       setTimeout(() => (btn.textContent = 'copy'), 1500);
     });
-    pre.append(btn);
+    const block = document.createElement('div');
+    block.className = 'code-block';
+    pre.before(block);
+    block.append(pre, btn);
   }
 
   // 목차: 현재 읽는 섹션 표시
-  const tocLinks = document.querySelectorAll<HTMLAnchorElement>('[data-toc] a');
-  if (tocLinks.length) {
-    const map = new Map<Element, HTMLAnchorElement>();
-    for (const a of tocLinks) {
-      const target = document.getElementById(decodeURIComponent(a.hash.slice(1)));
-      if (target) map.set(target, a);
-      a.addEventListener('click', (e) => {
-        if (!target) return;
-        e.preventDefault();
-        lenis.scrollTo(target, { offset: -90 });
-        history.replaceState(null, '', a.hash);
-      });
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          tocLinks.forEach((l) => l.classList.remove('is-active'));
-          map.get(entry.target)?.classList.add('is-active');
-        }
-      },
-      { rootMargin: '-15% 0px -70% 0px' },
-    );
-    map.forEach((_, h) => io.observe(h));
-    cleanups.push(() => io.disconnect());
+  const toc = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a')].map((link) => ({
+    link,
+    heading: document.getElementById(decodeURIComponent(link.hash.slice(1))),
+  }));
+  if (toc.length) {
+    const updateToc = () => {
+      const atEnd = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+      const current = atEnd
+        ? toc.find(({ link }) => link.hash === location.hash) ?? (window.scrollY > 0 ? toc.at(-1) : toc[0])
+        : toc.findLast(({ heading }) => heading && heading.getBoundingClientRect().top <= 121);
+      for (const item of toc) {
+        if (item === (current ?? toc[0])) item.link.setAttribute('aria-current', 'location');
+        else item.link.removeAttribute('aria-current');
+      }
+    };
+    on(window, 'scroll', updateToc);
+    on(window, 'resize', updateToc);
+    on(window, 'hashchange', updateToc);
+    updateToc();
   }
 
   // 라이트업 카테고리 필터

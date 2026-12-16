@@ -23,15 +23,19 @@
     <section class="login" data-view="login" hidden>
       <form class="login-card" data-login>
         <h1>글쓰기</h1>
-        <p>글을 저장하려면 GitHub 토큰이 한 번 필요합니다. 토큰은 이 브라우저에만 저장됩니다.</p>
+        <p>토큰을 한 번 넣으면 이 브라우저에서는 다시 묻지 않습니다.</p>
         <ol>
           <li>
-            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">
-              GitHub 토큰 만들기 페이지 열기 ↗
+            <a
+              href="https://github.com/settings/personal-access-tokens/new?name=eklim23-blog&description=%EA%B8%80%EC%93%B0%EA%B8%B0&target_name=eklim23&expires_in=366&contents=write&actions=read"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub 토큰 만들기 링크 열기 ↗
             </a>
           </li>
-          <li><b>Repository access</b> → Only select repositories → <code>eklim23.github.io</code></li>
-          <li><b>Permissions</b> → Contents: <b>Read and write</b>, Actions: <b>Read-only</b></li>
+          <li>저장소는 <code>eklim23.github.io</code> 하나만 선택</li>
+          <li>만료는 1년(366일)을 권장합니다. 맨 아래 <b>Generate token</b> 누르기</li>
           <li>만든 토큰을 아래에 붙여넣기</li>
         </ol>
         <input name="token" type="password" placeholder="github_pat_…" autocomplete="off" required />

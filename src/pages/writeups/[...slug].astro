@@ -21,17 +21,16 @@ const meta = [
   { label: 'Category', value: categories[d.category] },
   ...(d.level != null && d.level !== '' ? [{ label: 'Level', value: String(d.level) }] : []),
   { label: 'Date', value: formatDate(d.date) },
-  ...(d.tags.length ? [{ label: 'Tags', value: d.tags.join(', ') }] : []),
+  ...(d.tags.length ? [{ label: 'Tags', value: d.tags }] : []),
 ];
 ---
 
 <Article
   title={d.title}
   description={d.description ?? undefined}
-  kicker={`${d.platform} / ${categories[d.category]}`}
   meta={meta}
   headings={headings}
-  back={{ href: '/writeups/', label: 'All writeups' }}
+  back="/writeups/"
   prev={older && { href: `/writeups/${older.id}/`, title: older.data.title }}
   next={newer && { href: `/writeups/${newer.id}/`, title: newer.data.title }}
 >
