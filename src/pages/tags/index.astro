@@ -1,0 +1,42 @@
+---
+import PostIndex from '../../layouts/PostIndex.astro';
+import { getWriteups, groupByTag, tagHref } from '../../data/content';
+
+const tags = [...groupByTag(await getWriteups())]
+  .sort(([tagA, a], [tagB, b]) => b.length - a.length || tagA.localeCompare(tagB, 'ko'));
+---
+
+<PostIndex title="태그" back={{ href: '/posts/', label: '글' }}>
+  <ul class="tag-list">
+    {tags.map(([tag, posts]) => (
+      <li><a href={tagHref(tag)}>{tag} <span>{posts.length}</span></a></li>
+    ))}
+  </ul>
+</PostIndex>
+
+<style>
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #eeedeb;
+    font-size: 14px;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  span {
+    margin-left: 4px;
+    color: #696762;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

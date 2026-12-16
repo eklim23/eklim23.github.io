@@ -10,9 +10,9 @@ const commands = writeups.length
   : ['ls writeups/'];
 const links = [
   { href: '/', label: 'Home' },
-  { href: '/writeups/', label: 'Writeups', count: writeups.length },
-  { href: '/projects/', label: 'Projects', count: projects.length },
-  { href: '/resume/', label: 'Resume' },
+  { href: '/posts/', label: '글', count: writeups.length },
+  { href: '/projects/', label: '프로젝트', count: projects.length },
+  { href: '/resume/', label: '이력서' },
   ...site.links.map((l) => ({ href: l.href, label: `${l.label} ↗`, external: true })),
 ];
 ---
@@ -24,7 +24,8 @@ const links = [
     <span data-typer-text></span><span class="typer-caret"></span>
   </div>
   <div class="header-actions">
-    <a href="/resume/" class="pill pill-dark">Resume <span class="dot"></span></a>
+    <a href="/posts/#post-search" class="pill pill-light" data-astro-reload>검색</a>
+    <a href="/resume/" class="pill pill-dark">이력서 <span class="dot"></span></a>
     <button type="button" class="pill pill-light" data-menu-toggle aria-expanded="false" aria-controls="menu">
       Menu <span class="studs"><i></i><i></i><i></i><i></i></span>
     </button>

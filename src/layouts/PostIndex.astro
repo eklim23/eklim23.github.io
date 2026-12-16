@@ -1,0 +1,45 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  back?: { href: string; label: string };
+}
+const { title, back } = Astro.props;
+---
+
+<Base title={title} reading>
+  <div class="post-index">
+    {back && <a class="back" href={back.href}>← {back.label}</a>}
+    <h1>{title}</h1>
+    <slot />
+  </div>
+</Base>
+
+<style>
+  .post-index {
+    width: min(920px, calc(100% - 32px));
+    margin-inline: auto;
+    padding-top: clamp(104px, 9vw, 136px);
+    color: #37352f;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    margin: 0 0 14px;
+    font-size: 28px;
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #696762;
+    font-size: 14px;
+  }
+  .back:hover {
+    text-decoration: underline;
+  }
+</style>

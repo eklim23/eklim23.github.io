@@ -2,6 +2,7 @@
 export const site = {
   name: '이름', // TODO
   handle: 'eklim23',
+  url: 'https://eklim23.github.io',
   role: '', // TODO: 예) 정보보호학과 3학년. 비워두면 표시하지 않는다.
   description: '라이트업, 프로젝트, 이력서',
   email: '', // TODO: 비워두면 표시하지 않는다.

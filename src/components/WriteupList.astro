@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import WriteupRow from './WriteupRow.astro';
+
+interface Props {
+  posts: CollectionEntry<'writeups'>[];
+}
+const { posts } = Astro.props;
+
+const years = Map.groupBy(posts, (post) => post.data.date.getUTCFullYear());
+---
+
+{[...years].map(([year, entries]) => (
+  <section class="post-year" data-post-year aria-label={String(year)}>
+    <h2>{year}</h2>
+    <ul>
+      {entries.map((entry) => <WriteupRow entry={entry} />)}
+    </ul>
+  </section>
+))}
+
+<style>
+  .post-year {
+    margin-top: 28px;
+  }
+  h2 {
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e7e6e3;
+    color: #696762;
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+</style>
