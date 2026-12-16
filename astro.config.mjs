@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import { callouts } from './plugins/callouts.mjs';
+import { scrollTables } from './plugins/scroll-tables.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -9,7 +10,7 @@ export default defineConfig({
   site: 'https://eklim23.github.io',
   prefetch: { prefetchAll: true },
   markdown: {
-    processor: satteri({ hastPlugins: [callouts], features: { smartPunctuation: false } }),
-    shikiConfig: { theme: 'github-dark-default', wrap: false },
+    processor: satteri({ hastPlugins: [callouts, scrollTables], features: { smartPunctuation: false } }),
+    shikiConfig: { theme: 'github-light', wrap: false },
   },
 });

@@ -7,11 +7,11 @@
 import { defineHastPlugin } from 'satteri';
 
 const TYPES = {
-  NOTE: '참고',
-  TIP: '팁',
-  IMPORTANT: '중요',
-  WARNING: '주의',
-  CAUTION: '위험',
+  NOTE: ['참고', 'ℹ️'],
+  TIP: ['팁', '💡'],
+  IMPORTANT: ['중요', '❗'],
+  WARNING: ['주의', '⚠️'],
+  CAUTION: ['위험', '🛑'],
 };
 
 const MARKER = /^\s*\[!(\w+)\][ \t]*([^\n]*)\n?/;
@@ -31,6 +31,7 @@ export const callouts = defineHastPlugin({
       const key = m?.[1].toUpperCase();
       if (!m || !TYPES[key]) return;
 
+      const [title, icon] = TYPES[key];
       const rest = text.value.slice(m[0].length);
       let para = [...first.children];
       if (rest) para[0] = { ...text, value: rest };
@@ -51,7 +52,15 @@ export const callouts = defineHastPlugin({
             type: 'element',
             tagName: 'p',
             properties: { className: ['callout-title'] },
-            children: [{ type: 'text', value: m[2].trim() || TYPES[key] }],
+            children: [
+              {
+                type: 'element',
+                tagName: 'span',
+                properties: { ariaHidden: 'true' },
+                children: [{ type: 'text', value: icon }],
+              },
+              { type: 'text', value: ` ${m[2].trim() || title}` },
+            ],
           },
           ...children,
         ],

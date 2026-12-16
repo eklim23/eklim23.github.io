@@ -90,7 +90,7 @@ $('[data-login]').addEventListener('submit', async (e) => {
     err.textContent = '';
     start();
   } catch (ex) {
-    err.textContent = (ex as Error).message.includes('401') ? '토큰이 올바르지 않습니다.' : (ex as Error).message;
+    err.textContent = (ex as Error).message;
   }
 });
 

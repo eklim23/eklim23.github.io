@@ -45,8 +45,15 @@ async function gh<T>(path: string, init: RequestInit = {}, token = getToken()): 
 
 /** 토큰이 이 저장소에 쓰기 권한이 있는지 확인한다. */
 export async function checkToken(token: string) {
-  const repo = await gh<{ permissions?: { push?: boolean } }>('', {}, token);
-  if (!repo.permissions?.push) throw new Error('이 토큰에는 저장소 쓰기 권한이 없습니다.');
+  const permissionError = '토큰에서 eklim23.github.io를 선택했고 Contents 권한이 Read and write인지 확인하세요.';
+  const repo = await gh<{ permissions?: { push?: boolean } }>('', {}, token).catch((error: Error) => {
+    if (error.message.startsWith('GitHub 401:')) {
+      throw new Error('토큰을 다시 붙여넣으세요. 만료됐으면 새 토큰을 만들어 주세요.');
+    }
+    if (/^GitHub (403|404):/.test(error.message)) throw new Error(permissionError);
+    throw error;
+  });
+  if (!repo.permissions?.push) throw new Error(permissionError);
 }
 
 // UTF-8 문자열 ↔ base64
