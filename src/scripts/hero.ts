@@ -1,7 +1,7 @@
 import { navigate } from 'astro:transitions/client';
-import { Bricks, type BrickLink } from './bricks';
+import { Castle, type BrickLink } from './castle';
 
-// 메인 화면 창 안의 레고 블록. 블록 하나가 라이트업 하나와 연결된다.
+// 메인 화면의 레고 성. 블록 하나가 글 하나와 연결된다.
 export function initHero(reduced: boolean) {
   const canvas = document.querySelector<HTMLCanvasElement>('[data-bricks]');
   if (!canvas) return null;
@@ -13,9 +13,9 @@ export function initHero(reduced: boolean) {
   };
   window.addEventListener('pointermove', move);
 
-  let bricks: Bricks;
+  let bricks: Castle;
   try {
-    bricks = new Bricks(canvas, links, {
+    bricks = new Castle(canvas, links, {
       reduced,
       onHover: (link) => {
         canvas.style.cursor = link ? 'pointer' : '';

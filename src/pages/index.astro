@@ -1,25 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
-import WriteupCard from '../components/WriteupCard.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import { site, categories } from '../data/site';
-import { getWriteups, getProjects, formatDate, pad } from '../data/content';
+import { site, topics, type Topic } from '../data/site';
+import { getWriteups, getProjects } from '../data/content';
 
 const writeups = await getWriteups();
 const projects = await getProjects();
-const featured = [...projects].sort((a, b) => Number(b.data.featured) - Number(a.data.featured)).slice(0, 4);
-const latest = writeups[0];
-const usedCategories = [...new Set(writeups.map((w) => categories[w.data.category]))];
+const md = (d: Date) => d.toISOString().slice(5, 10).replace('-', '.');
 
-// 레고 블록 하나당 라이트업 하나
-const links = writeups.map((w) => ({
-  href: `/writeups/${w.id}/`,
+// 레고 블록 하나당 글 하나. 오래된 글부터 성을 쌓는다.
+const links = [...writeups].reverse().map((w) => ({
+  href: `/posts/${w.id}/`,
   title: w.data.title,
-  meta: [categories[w.data.category], w.data.platform, w.data.level != null && w.data.level !== '' ? `Lv.${w.data.level}` : '']
-    .filter(Boolean)
-    .join(' · '),
+  meta: `${topics[w.data.topic].label} · ${w.data.date.toISOString().slice(0, 10).replaceAll('-', '.')}`,
+  color: topics[w.data.topic].color,
 }));
 const linksJson = JSON.stringify(links).replaceAll('<', '\\u003c');
+const counts = (Object.keys(topics) as Topic[])
+  .map((k) => ({ k, ...topics[k], n: writeups.filter((w) => w.data.topic === k).length }))
+  .filter((t) => t.n > 0);
 ---
 
 <Base>
@@ -27,93 +25,71 @@ const linksJson = JSON.stringify(links).replaceAll('<', '\\u003c');
     <div class="window" data-hero-window>
       <div class="window-bar" aria-hidden="true">
         <span class="window-dots"><i></i><i></i><i></i></span>
-        <span class="window-path">~/writeups/bricks</span>
-        <span class="window-hint">{pad(links.length)} linked — click a brick</span>
+        <span class="window-path">~/castle</span>
+        <span class="window-hint">글 {links.length}개 · 블록을 누르면 글로 · 옆으로 끌면 회전</span>
       </div>
-      <canvas class="window-canvas" data-bricks aria-label="라이트업 레고 블록. 블록을 누르면 해당 글로 이동합니다."></canvas>
+      <canvas class="window-canvas" data-bricks aria-label="글 하나가 레고 블록 하나인 성. 블록을 누르면 해당 글로 이동합니다."></canvas>
       <script type="application/json" id="brick-links" set:html={linksJson} />
+      <ul class="legend">
+        {counts.map((t) => <li><i style={`background:${t.color}`}></i>{t.label} {t.n}</li>)}
+      </ul>
     </div>
-    <div class="ruler" aria-hidden="true"><span class="label">Scroll</span></div>
     <div class="brick-tip" data-brick-tip hidden>
       <span class="label muted" data-tip-meta></span>
       <strong class="title-kr" data-tip-title></strong>
     </div>
   </section>
 
-  <section class="intro wrap">
-    <span class="intro-kicker label" data-reveal>01 — Writeups</span>
-    <h2 class="intro-title display">
-      <span data-split>Wargame &amp; CTF</span><br />
-      <span data-split data-delay="0.1">Writeups</span>
-    </h2>
+  <section class="home wrap">
+    <div class="home-col">
+      <h1>{site.handle}</h1>
+      <p class="home-sub">
+        {site.description}
+        {site.links.map((l) => <>{' · '}<a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a></>)}
+        {' · '}<a href="/rss.xml">RSS</a>
+      </p>
 
-    <div class="intro-grid">
-      <div class="intro-visual">
-        <svg class="arc" viewBox="0 0 700 900" preserveAspectRatio="none" aria-hidden="true">
-          <path
-            data-draw-path
-            d="M -60 40 H 140 V 160 H 300 V 290 H 440 V 430 H 580 V 580 H 780"
-          ></path>
-        </svg>
-        {
-          latest && (
-            <a href={`/writeups/${latest.id}/`} class="intro-card" data-speed="0.08">
-              <span class="label">Latest — {categories[latest.data.category]}</span>
-              <strong class="title-kr">{latest.data.title}</strong>
-              <span class="label intro-card-foot">
-                <span>
-                  {latest.data.platform} · {formatDate(latest.data.date)}
-                </span>
-                <span>Read →</span>
-              </span>
+      <h2>주제</h2>
+      <div class="topics">
+        {counts.map((t) => (
+          <a href={`/posts/?topic=${t.k}`} class="topic">
+            <i style={`background:${t.color}`}></i><b>{t.label}</b><span>{t.n}</span>
+          </a>
+        ))}
+      </div>
+
+      <h2>최근 글</h2>
+      <ul class="rows">
+        {writeups.slice(0, 8).map((w) => (
+          <li>
+            <a href={`/posts/${w.id}/`}>
+              <span class="d">{md(w.data.date)}</span>
+              <span class="t">{w.data.title}{w.data.description && <span class="e">{w.data.description}</span>}</span>
+              <span class="pill" style={`background:${topics[w.data.topic].soft}`}>{topics[w.data.topic].label}</span>
             </a>
-          )
-        }
-      </div>
-      <div class="intro-text">
-        <p data-reveal>
-          {site.intro ||
-            `${pad(writeups.length)} writeups${usedCategories.length ? ` — ${usedCategories.join(', ')}` : ''}. ${pad(projects.length)} projects.`}
-        </p>
-        <a href="/writeups/" class="pill" data-reveal data-delay="0.1"><span class="dot"></span> All writeups</a>
-      </div>
-    </div>
-  </section>
+          </li>
+        ))}
+      </ul>
+      <a href="/posts/" class="more">전체 글 {writeups.length}개 보기 →</a>
 
-  <section class="section wrap">
-    <div class="section-head">
-      <h2 class="display"><span data-split>Writeups</span><sup>{pad(writeups.length)}</sup></h2>
-      <a href="/writeups/" class="pill pill-light">View all <span class="dot"></span></a>
+      {projects.length > 0 && (
+        <>
+          <h2>프로젝트</h2>
+          <ul class="rows">
+            {projects.slice(0, 5).map((p) => (
+              <li>
+                <a href={`/projects/${p.id}/`}>
+                  <span class="d">{md(p.data.date)}</span>
+                  <span class="t">{p.data.title}{p.data.description && <span class="e">{p.data.description}</span>}</span>
+                  <span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href="/projects/" class="more">프로젝트 {projects.length}개 보기 →</a>
+        </>
+      )}
     </div>
-    {
-      writeups.length ? (
-        <div class="cards">
-          {writeups.slice(0, 4).map((w, i) => (
-            <WriteupCard entry={w} index={i} />
-          ))}
-        </div>
-      ) : (
-        <p class="label muted">No posts yet.</p>
-      )
-    }
-  </section>
-
-  <section class="section wrap">
-    <div class="section-head">
-      <h2 class="display"><span data-split>Projects</span><sup>{pad(projects.length)}</sup></h2>
-      <a href="/projects/" class="pill pill-light">View all <span class="dot"></span></a>
-    </div>
-    {
-      featured.length ? (
-        <div class="cards">
-          {featured.map((p, i) => (
-            <ProjectCard entry={p} index={i} />
-          ))}
-        </div>
-      ) : (
-        <p class="label muted">No posts yet.</p>
-      )
-    }
   </section>
 </Base>
 
@@ -197,89 +173,144 @@ const linksJson = JSON.stringify(links).replaceAll('<', '\\u003c');
     line-height: 1.3;
   }
 
-  .intro {
-    position: relative;
-    padding-top: clamp(120px, 20vh, 220px);
-  }
-  .intro-title {
-    font-size: clamp(40px, 5.8vw, 88px);
-    position: relative;
-    z-index: 1;
-  }
-  .intro-kicker {
-    display: block;
-    margin-bottom: 24px;
-    color: var(--muted);
-  }
-  .intro-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 48px;
-    margin-top: 72px;
-  }
-  .intro-visual {
-    position: relative;
-    min-height: 340px;
-  }
-  .arc {
+
+  .legend {
     position: absolute;
-    left: calc(var(--gutter) * -1);
-    top: -24px;
-    width: calc(100% + var(--gutter));
-    height: 620px;
-    overflow: visible;
+    left: 16px;
+    bottom: 14px;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
     pointer-events: none;
   }
-  .arc path {
-    fill: none;
-    stroke: var(--accent-2);
-    stroke-width: 26;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
-  }
-  .intro-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 40px;
-    min-height: 320px;
-    padding: 28px;
-    border-radius: var(--radius);
-    background: var(--accent);
-    color: #fff;
-    transition: background-color 0.5s var(--ease);
-  }
-  .intro-card:hover {
-    background: var(--dark);
-  }
-  .intro-card strong {
-    font-size: clamp(26px, 2.6vw, 40px);
-    line-height: 1.15;
-  }
-  .intro-card-foot {
-    display: flex;
-    justify-content: space-between;
-    opacity: 0.8;
-  }
-  .intro-text p {
-    margin: 0 0 36px;
-    max-width: 34ch;
-    font-family: var(--font-display);
-    font-size: clamp(18px, 1.5vw, 21px);
-    line-height: 1.5;
-    word-break: keep-all;
+  .legend i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 6px;
+    border-radius: 2px;
   }
 
-  @media (max-width: 800px) {
-    .intro-grid {
-      grid-template-columns: 1fr;
+  /* 홈 아래쪽: 노션 페이지 같은 목록 */
+  .home {
+    padding-top: 56px;
+  }
+  .home-col {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #37352f;
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', Pretendard, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  .home-col h1 {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .home-sub {
+    margin: 4px 0 0;
+    color: #787774;
+  }
+  .home-sub a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: #d3d1cb;
+  }
+  .home-col h2 {
+    margin: 40px 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #787774;
+  }
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .topic {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid #e9e9e7;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: background-color 0.15s;
+  }
+  .topic:hover {
+    background: #f7f6f3;
+  }
+  .topic i {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+  .topic span {
+    color: #787774;
+  }
+  .rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rows a {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: baseline;
+    padding: 9px 4px;
+    border-bottom: 1px solid #e9e9e7;
+    transition: background-color 0.15s;
+  }
+  .rows a:hover {
+    background: #f7f6f3;
+  }
+  .rows .d {
+    color: #787774;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .rows .t {
+    font-weight: 500;
+  }
+  .rows .e {
+    display: block;
+    color: #787774;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .pill {
+    padding: 0 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .more {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #787774;
+  }
+  .more:hover {
+    color: #37352f;
+  }
+  @media (max-width: 640px) {
+    .rows a {
+      grid-template-columns: 48px minmax(0, 1fr);
     }
-    .intro-text {
-      order: -1;
+    .rows .pill {
+      display: none;
     }
-    .arc {
+    .legend {
       display: none;
     }
   }
