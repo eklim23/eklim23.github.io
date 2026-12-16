@@ -4,6 +4,7 @@ description: "서버 접속, 패키지와 서비스 상태, 로그를 확인하�
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: system
 draft: false
 ---
 

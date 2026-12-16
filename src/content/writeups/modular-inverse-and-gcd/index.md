@@ -4,6 +4,7 @@ description: "나머지 연산에서 곱셈의 역원을 구할 수 있는 조�
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: algorithm
 draft: false
 ---
 

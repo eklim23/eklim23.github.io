@@ -19,7 +19,7 @@ export function postDir(kind, slug) {
   return join(ROOT, kind, slug);
 }
 
-export function createPost(kind, { title, slug, platform = 'Dreamhack', category = 'web', level = '' }) {
+export function createPost(kind, { title, slug, platform = 'Dreamhack', category = 'web', topic = 'ctf', level = '' }) {
   if (!title) throw new Error('제목이 필요합니다.');
   if (kind === 'writeups' && !CATEGORIES.includes(category)) throw new Error('분야가 올바르지 않습니다.');
   const dir = postDir(kind, slug);
@@ -31,6 +31,7 @@ export function createPost(kind, { title, slug, platform = 'Dreamhack', category
     date: new Date().toLocaleDateString('sv-SE'),
     platform,
     category,
+    topic,
     level,
   };
   const template = readFileSync(join(ROOT, kind, '_template.md'), 'utf8');

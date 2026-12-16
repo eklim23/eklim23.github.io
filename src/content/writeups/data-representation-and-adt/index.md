@@ -4,6 +4,7 @@ description: "문자 인코딩, 참조, 자료형 인터페이스를 한 흐름�
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: algorithm
 draft: false
 ---
 

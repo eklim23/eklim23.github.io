@@ -4,6 +4,7 @@ description: "구구단, 별 찍기, 숫자 뒤집기와 조건부 개수 세기
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: algorithm
 draft: false
 ---
 

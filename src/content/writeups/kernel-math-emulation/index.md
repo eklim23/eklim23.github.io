@@ -4,6 +4,7 @@ description: "FPU, 명령어 집합, 소프트웨어 에뮬레이션의 관계�
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: system
 draft: false
 ---
 

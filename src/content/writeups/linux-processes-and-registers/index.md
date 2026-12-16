@@ -4,6 +4,7 @@ description: "실행 파일과 실행 중인 작업의 상태를 구분한다."
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: system
 draft: false
 ---
 

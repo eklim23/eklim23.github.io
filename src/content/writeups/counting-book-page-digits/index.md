@@ -4,6 +4,7 @@ description: "끝자리를 정렬해 10개 묶음을 한 번에 세는 아이디
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: algorithm
 draft: false
 ---
 

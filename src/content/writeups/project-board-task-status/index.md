@@ -4,6 +4,7 @@ description: "마감과 작업 상태를 다른 속성으로 기록하는 방식
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: dev
 draft: false
 ---
 

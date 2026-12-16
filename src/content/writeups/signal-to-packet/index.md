@@ -4,6 +4,7 @@ description: "데이터가 매체의 신호로 표현되는 시점부터 연결�
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: network
 draft: false
 ---
 

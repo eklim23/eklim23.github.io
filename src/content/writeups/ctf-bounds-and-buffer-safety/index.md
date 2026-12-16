@@ -4,6 +4,7 @@ description: "bof, Base64 Encoder, out_of_bound 등에서 배운 검증 기준�
 date: 2026-12-11
 platform: "Study Notes"
 category: pwn
+topic: ctf
 draft: false
 ---
 

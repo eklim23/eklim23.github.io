@@ -4,6 +4,7 @@ description: "이미지 레이어와 실행 중 파일 변경의 관계를 설�
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: dev
 draft: false
 ---
 

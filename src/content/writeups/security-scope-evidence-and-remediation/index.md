@@ -4,6 +4,7 @@ description: "대상 정보 없이 점검 범위, 근거, 재검증을 기록하
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: security
 draft: false
 ---
 

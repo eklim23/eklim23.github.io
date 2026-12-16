@@ -4,6 +4,7 @@ description: "파일 이름, inode, 심볼릭 링크를 구분한다."
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: system
 draft: false
 ---
 

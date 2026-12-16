@@ -4,6 +4,7 @@ description: "리소스, HTTP 메서드, 권한, 오류 응답을 하나의 계�
 date: 2026-12-11
 platform: "Study Notes"
 category: web
+topic: dev
 draft: false
 ---
 

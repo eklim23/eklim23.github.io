@@ -4,6 +4,7 @@ description: "작은 문제 풀이, 코드 설명, 팀 실습으로 이어지는
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: etc
 draft: false
 ---
 

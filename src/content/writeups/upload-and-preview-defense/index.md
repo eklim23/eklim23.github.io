@@ -4,6 +4,7 @@ description: "Image Uploader와 갤러리 학습 노트에서 뽑은 검증 기�
 date: 2026-12-11
 platform: "Study Notes"
 category: web
+topic: security
 draft: false
 ---
 

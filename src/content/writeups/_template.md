@@ -3,6 +3,7 @@ title: "{{title}}"
 description:
 platform: {{platform}}
 category: {{category}}
+topic: {{topic}}
 level: {{level}}
 date: {{date}}
 tags: []

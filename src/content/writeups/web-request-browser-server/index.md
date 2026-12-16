@@ -4,6 +4,7 @@ description: "주소를 입력한 뒤 요청과 응답으로 페이지가 표시
 date: 2026-12-11
 platform: "Study Notes"
 category: web
+topic: network
 draft: false
 ---
 

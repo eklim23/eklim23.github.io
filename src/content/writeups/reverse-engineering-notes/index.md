@@ -4,6 +4,7 @@ description: "rev-basic, CrackMe, PE·DLL 분석 노트를 학습 흐름으로 �
 date: 2026-12-11
 platform: "Study Notes"
 category: rev
+topic: ctf
 draft: false
 ---
 

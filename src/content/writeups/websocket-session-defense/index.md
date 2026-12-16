@@ -4,6 +4,7 @@ description: "CSWSH 노트를 바탕으로 연결 시점과 메시지 시점의 
 date: 2026-12-11
 platform: "Study Notes"
 category: web
+topic: security
 draft: false
 ---
 

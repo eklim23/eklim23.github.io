@@ -4,6 +4,7 @@ description: "my rand와 파일 분석에서 관찰한 신뢰 경계를 정리�
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: ctf
 draft: false
 ---
 

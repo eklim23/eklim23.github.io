@@ -4,6 +4,7 @@ description: "같은 입력으로 분할과 결합 과정을 따라가며 두 �
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: algorithm
 tags: ["알고리즘","정렬","Python"]
 draft: false
 ---

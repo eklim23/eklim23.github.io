@@ -4,6 +4,7 @@ description: "미디어 타입의 구조와 텍스트, JSON, 파일 업로드에
 date: 2026-12-11
 platform: "Study Notes"
 category: web
+topic: network
 tags: ["HTTP","MIME"]
 draft: false
 ---

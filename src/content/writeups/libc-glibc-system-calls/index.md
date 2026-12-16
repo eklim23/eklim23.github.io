@@ -4,6 +4,7 @@ description: "printf의 버퍼링을 예로 들어 라이브러리 함수와 커
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: system
 tags: ["Linux","C","운영체제"]
 draft: false
 ---

@@ -4,6 +4,7 @@ description: "애플리케이션, 이미지 빌드, 실행 설정의 위치를 �
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: dev
 draft: false
 ---
 

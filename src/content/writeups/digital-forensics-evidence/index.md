@@ -4,6 +4,7 @@ description: "이미징, 해시, 분석 기록을 함께 남기는 이유를 정
 date: 2026-12-11
 platform: "Study Notes"
 category: forensics
+topic: security
 draft: false
 ---
 

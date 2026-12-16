@@ -4,6 +4,7 @@ description: "같은 LAN으로 보낼 때와 라우터를 거칠 때 어떤 주�
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: network
 tags: ["네트워크","IPv4","ARP"]
 draft: false
 ---

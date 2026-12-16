@@ -4,6 +4,7 @@ description: "malloc, tcache, 힙 관리 노트를 메모리 안전 관점에서
 date: 2026-12-11
 platform: "Study Notes"
 category: pwn
+topic: ctf
 draft: false
 ---
 

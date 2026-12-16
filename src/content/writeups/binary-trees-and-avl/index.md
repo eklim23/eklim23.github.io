@@ -4,6 +4,7 @@ description: "트리의 모양과 탐색 성능을 연결하고 AVL의 재균형
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: algorithm
 draft: false
 ---
 

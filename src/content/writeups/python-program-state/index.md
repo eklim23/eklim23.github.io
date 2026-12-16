@@ -4,6 +4,7 @@ description: "변수 바인딩이 바뀌고 출력이 생기는 순서를 따라
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: dev
 draft: false
 ---
 

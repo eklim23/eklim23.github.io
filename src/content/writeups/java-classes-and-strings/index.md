@@ -4,6 +4,7 @@ description: "문자열의 내용 비교와 타입의 역할을 정리한다."
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: dev
 draft: false
 ---
 

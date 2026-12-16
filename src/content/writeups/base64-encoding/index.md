@@ -4,6 +4,7 @@ description: "3바이트 묶음이 4글자가 되는 과정과 패딩을 짚는�
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: dev
 draft: false
 ---
 

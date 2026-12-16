@@ -4,6 +4,7 @@ description: "검색 조건을 서비스가 해석할 필드로 제한한다."
 date: 2026-12-11
 platform: "Study Notes"
 category: web
+topic: security
 draft: false
 ---
 

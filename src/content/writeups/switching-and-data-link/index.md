@@ -4,6 +4,7 @@ description: "교환 방식과 한 링크에서 프레임을 보내는 절차를
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: network
 draft: false
 ---
 

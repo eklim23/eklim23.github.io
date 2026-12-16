@@ -4,6 +4,7 @@ description: "프로그램이 실행될 때 코드, 데이터, 스택, 힙이 �
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: system
 draft: false
 ---
 

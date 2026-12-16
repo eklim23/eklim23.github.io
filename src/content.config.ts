@@ -12,6 +12,8 @@ const writeups = defineCollection({
     description: z.string().nullish(),
     platform: z.string().nullish().transform((v) => v || 'Dreamhack'),
     category: z.enum(['web', 'pwn', 'rev', 'crypto', 'forensics', 'misc']),
+    // 주제. 목록 탭과 홈 레고 색이 이 값으로 정해진다. 값 목록은 src/data/site.ts 의 topics
+    topic: z.enum(['ctf', 'security', 'system', 'network', 'algorithm', 'dev', 'etc']).nullish().transform((v) => v ?? 'etc'),
     level: z.union([z.number(), z.string()]).nullish(),
     date: z.coerce.date(),
     tags: z.array(z.string()).nullish().transform((v) => v ?? []),

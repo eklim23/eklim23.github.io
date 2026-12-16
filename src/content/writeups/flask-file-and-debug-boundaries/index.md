@@ -4,6 +4,7 @@ description: "다운로드 기능이 허용할 파일의 범위를 확인한다.
 date: 2026-12-11
 platform: "Study Notes"
 category: web
+topic: security
 draft: false
 ---
 

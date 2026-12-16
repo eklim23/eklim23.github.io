@@ -4,6 +4,7 @@ description: "TextBook-RSA와 MD5 학습에서 헷갈리기 쉬운 목적을 정
 date: 2026-12-11
 platform: "Study Notes"
 category: crypto
+topic: security
 draft: false
 ---
 

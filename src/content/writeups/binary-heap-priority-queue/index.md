@@ -4,6 +4,7 @@ description: "최소 힙과 최대 힙의 규칙, 삽입과 제거에 걸리는 
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: algorithm
 tags: ["자료구조","힙","Python"]
 draft: false
 ---

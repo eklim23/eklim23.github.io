@@ -4,6 +4,7 @@ description: "포팅, 빌드 오류 수정, 작은 리팩터링에 필요한 문
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: dev
 draft: false
 ---
 

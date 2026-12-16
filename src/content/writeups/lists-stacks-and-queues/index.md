@@ -4,6 +4,7 @@ description: "저장 순서, 접근 비용, 먼저 꺼내는 원소의 차이를
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: algorithm
 draft: false
 ---
 

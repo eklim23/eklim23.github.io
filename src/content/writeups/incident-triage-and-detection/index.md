@@ -4,6 +4,7 @@ description: "워크숍 노트에서 탐지 신호와 사고 조사 자료의 �
 date: 2026-12-11
 platform: "Study Notes"
 category: forensics
+topic: security
 draft: false
 ---
 

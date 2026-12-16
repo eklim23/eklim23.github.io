@@ -4,6 +4,7 @@ description: "EZ-command-injection 등에서 본 입력과 프로세스 실행�
 date: 2026-12-11
 platform: "Study Notes"
 category: web
+topic: ctf
 draft: false
 ---
 

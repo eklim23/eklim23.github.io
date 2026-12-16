@@ -4,6 +4,7 @@ description: "절대 경로·상대 경로와 설정, 가변 데이터의 위치
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: system
 draft: false
 ---
 

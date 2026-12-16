@@ -4,6 +4,7 @@ description: "역할에 필요한 권한을 부여하고 적용 범위를 확인
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: security
 draft: false
 ---
 

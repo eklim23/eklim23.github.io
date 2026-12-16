@@ -3,6 +3,7 @@ title: example-login-sqli
 description: 예시 글
 platform: Dreamhack
 category: web
+topic: ctf
 level: 1
 date: 2026-11-10
 draft: true

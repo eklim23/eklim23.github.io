@@ -4,6 +4,7 @@ description: "윷놀이와 PICO RACE 실습을 서버 상태 검증 관점에서
 date: 2026-12-11
 platform: "Study Notes"
 category: web
+topic: ctf
 draft: false
 ---
 

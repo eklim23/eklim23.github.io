@@ -4,6 +4,7 @@ description: "나머지로 수를 줄여 가는 이유를 1071과 1029로 확인
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: algorithm
 tags: ["알고리즘","수학","Python"]
 draft: false
 ---

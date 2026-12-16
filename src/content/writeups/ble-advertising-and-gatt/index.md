@@ -4,6 +4,7 @@ description: "장치 탐색과 데이터 교환, 서비스 차원의 등록은 �
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: network
 draft: false
 ---
 

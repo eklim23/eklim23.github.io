@@ -4,6 +4,7 @@ description: "PromptShare 시나리오에서 미리보기, ZIP, Markdown의 방�
 date: 2026-12-11
 platform: "Study Notes"
 category: web
+topic: security
 draft: false
 ---
 

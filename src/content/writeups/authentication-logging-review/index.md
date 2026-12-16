@@ -4,6 +4,7 @@ description: "playing-with-login과 log in 학습 노트의 방어 관점을 다
 date: 2026-12-11
 platform: "Study Notes"
 category: web
+topic: security
 draft: false
 ---
 

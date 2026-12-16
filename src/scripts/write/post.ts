@@ -10,6 +10,7 @@ export interface Meta {
   // 라이트업
   platform: string;
   category: string;
+  topic: string;
   level: string;
   tags: string[];
   link: string;
@@ -31,6 +32,7 @@ export const emptyMeta = (): Meta => ({
   draft: true,
   platform: 'Dreamhack',
   category: 'web',
+  topic: 'ctf',
   level: '',
   tags: [],
   link: '',
@@ -57,6 +59,7 @@ export function parsePost(source: string): { meta: Meta; body: string } {
     draft: data.draft === true,
     platform: str(data.platform) || 'Dreamhack',
     category: str(data.category) || 'web',
+    topic: str(data.topic) || 'etc',
     level: str(data.level),
     tags: list(data.tags),
     link: str(data.link),
@@ -76,7 +79,7 @@ export function parsePost(source: string): { meta: Meta; body: string } {
 export function serializePost(kind: Kind, meta: Meta, body: string) {
   const keys =
     kind === 'writeups'
-      ? (['title', 'description', 'platform', 'category', 'level', 'date', 'tags', 'link', 'draft'] as const)
+      ? (['title', 'description', 'platform', 'category', 'topic', 'level', 'date', 'tags', 'link', 'draft'] as const)
       : (['title', 'description', 'date', 'period', 'role', 'stack', 'repo', 'demo', 'featured', 'draft'] as const);
   const data: Record<string, unknown> = {};
   for (const k of keys) {

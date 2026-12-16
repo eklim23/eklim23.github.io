@@ -3,6 +3,7 @@ title: example-stack-bof
 description: 예시 글
 platform: Dreamhack
 category: pwn
+topic: ctf
 level: 1
 date: 2026-11-15
 tags: [bof]

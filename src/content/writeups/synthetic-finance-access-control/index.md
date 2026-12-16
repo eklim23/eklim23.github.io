@@ -4,6 +4,7 @@ description: "Bitwam과 TOTO_Sport 기획에서 인증 범위, 민감 데이터,
 date: 2026-12-11
 platform: "Study Notes"
 category: web
+topic: security
 draft: false
 ---
 

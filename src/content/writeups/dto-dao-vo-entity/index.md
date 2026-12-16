@@ -4,6 +4,7 @@ description: "사용자 조회를 예로 들어 전송, 저장소 접근, 값, �
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: dev
 tags: ["백엔드","설계","Python"]
 draft: false
 ---

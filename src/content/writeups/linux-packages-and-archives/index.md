@@ -4,6 +4,7 @@ description: "배포판 패키지와 소스 빌드가 각각 관리하는 작업
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: system
 draft: false
 ---
 

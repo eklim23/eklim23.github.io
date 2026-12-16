@@ -4,6 +4,7 @@ description: "보호해야 할 요구를 데이터의 접근과 변경, 복구�
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: security
 draft: false
 ---
 

@@ -4,6 +4,7 @@ description: "데이터 형식, 주소, 계층별 책임을 한 요청의 흐름
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: network
 draft: false
 ---
 

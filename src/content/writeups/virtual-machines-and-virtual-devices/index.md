@@ -4,6 +4,7 @@ description: "호스트, 게스트, 하이퍼바이저와 가상 I/O의 관계�
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: system
 draft: false
 ---
 

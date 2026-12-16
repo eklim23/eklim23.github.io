@@ -4,6 +4,7 @@ description: "출발지와 목적지의 역할을 적고 필요한 연결만 선
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: security
 draft: false
 ---
 

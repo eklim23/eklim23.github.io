@@ -4,6 +4,7 @@ description: "작은 입력으로 조건식과 자료구조를 점검하는 연�
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: algorithm
 draft: false
 ---
 

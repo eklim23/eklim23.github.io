@@ -4,6 +4,7 @@ description: "sizeof로 크기를 확인하고 두 정수를 읽어 비교하는
 date: 2026-12-11
 platform: "Study Notes"
 category: misc
+topic: dev
 tags: ["C","프로그래밍 기초"]
 draft: false
 ---
