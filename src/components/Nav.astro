@@ -6,8 +6,8 @@ const writeups = await getWriteups();
 const projects = await getProjects();
 // 로고 옆 터미널 줄에 차례로 타이핑되는 명령: 최근 라이트업 파일
 const commands = writeups.length
-  ? writeups.slice(0, 4).map((w) => `cat ${w.data.category}/${w.id}.md`)
-  : ['ls writeups/'];
+  ? writeups.slice(0, 4).map((w) => `cat ${w.data.topic}/${w.id}.md`)
+  : ['ls posts/'];
 const links = [
   { href: '/', label: 'Home' },
   { href: '/posts/', label: '글', count: writeups.length },
@@ -20,7 +20,7 @@ const links = [
 <header class="header">
   <a href="/" class="logo" aria-label="홈으로">{site.handle}</a>
   <div class="typer" data-typer={JSON.stringify(commands)} aria-hidden="true">
-    <span class="typer-prompt">~/writeups $</span>
+    <span class="typer-prompt">~/posts $</span>
     <span data-typer-text></span><span class="typer-caret"></span>
   </div>
   <div class="header-actions">
