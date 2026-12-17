@@ -1,5 +1,6 @@
 import { markdownToHast, type HastNode } from 'satteri';
 import { callouts } from '../../plugins/callouts.mjs';
+import { embeds } from '../../plugins/embeds.mjs';
 
 function nodeText(node: HastNode): string {
   if (node.type === 'text') return node.value;
@@ -12,5 +13,6 @@ function nodeText(node: HastNode): string {
 }
 
 export function markdownText(body = '') {
-  return nodeText(markdownToHast(body, { hastPlugins: [callouts] })).replace(/\s+/g, ' ').trim();
+  // 두 플러그인 모두 동기라 Promise가 아니다.
+  return nodeText(markdownToHast(body, { hastPlugins: [callouts, embeds] }) as HastNode).replace(/\s+/g, ' ').trim();
 }

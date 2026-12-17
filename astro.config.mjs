@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import { callouts } from './plugins/callouts.mjs';
+import { embeds } from './plugins/embeds.mjs';
 import { scrollTables } from './plugins/scroll-tables.mjs';
 import { site } from './src/data/site.ts';
 
@@ -15,7 +16,7 @@ export default defineConfig({
   },
   prefetch: { prefetchAll: true },
   markdown: {
-    processor: satteri({ hastPlugins: [callouts, scrollTables], features: { smartPunctuation: false } }),
+    processor: satteri({ hastPlugins: [callouts, embeds, scrollTables], features: { smartPunctuation: false } }),
     shikiConfig: { theme: 'github-light', wrap: false },
   },
 });

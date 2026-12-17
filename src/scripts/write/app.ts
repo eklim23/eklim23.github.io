@@ -445,6 +445,15 @@ async function mountEditor(body: string) {
               onRun: (ctx) => insert(`> [!${type}]\n> 내용`)(ctx),
             });
           }
+          const notion = builder.addGroup('notion', '노션 블록');
+          const blocks: [string, string, string, string][] = [
+            ['emoji', '이모지 콜아웃', '💡', '> [!💡] 내용'],
+            ['toggle', '토글', '▶', '> [!TOGGLE] 제목\n> 숨길 내용'],
+            ['embed', '사이트 임베드', '⧉', '> [!EMBED] https://'],
+          ];
+          for (const [id, label, icon, md] of blocks) {
+            notion.addItem(id, { label, icon: `<span style="font-weight:700">${icon}</span>`, onRun: (ctx) => insert(md)(ctx) });
+          }
         },
       },
     },
