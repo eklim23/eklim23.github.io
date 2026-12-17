@@ -1,6 +1,6 @@
 // 사이트 기본 정보. TODO 표시된 값을 본인 정보로 바꾸면 된다.
 export const site = {
-  name: '이름', // TODO
+  name: 'eklim23',
   handle: 'eklim23',
   url: 'https://eklim23.github.io',
   role: '', // TODO: 예) 정보보호학과 3학년. 비워두면 표시하지 않는다.
