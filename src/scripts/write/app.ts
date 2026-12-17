@@ -300,7 +300,7 @@ function renderProps() {
       row('topic', '주제', `<div class="chips" role="group" aria-label="주제">${topicChips}</div>`) +
       row('category', '분야', `<div class="chips" role="group" aria-label="분야">${chips}</div>`, topic !== 'ctf') +
       row('platform', '플랫폼', text('platform', 'Dreamhack')) +
-      row('level', '레벨', text('level', '비어 있음')) +
+      row('level', '레벨', text('level', '골드 5, Silver 3 (드림핵 문제 주소가 있으면 자동)')) +
       row('date', '날짜', text('date', '', 'date')) +
       row('tags', '태그', listInput('tags', '쉼표로 구분 (bof, rop)')) +
       row('link', '문제 링크', text('link', 'https://dreamhack.io/wargame/challenges/…', 'url')) +

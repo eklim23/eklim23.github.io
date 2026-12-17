@@ -22,5 +22,7 @@ test('fetched level wins, otherwise the written level is used', () => {
   const levels = new Map([['a', { label: '골드 5', tone: 'gold' }]]);
   assert.equal(levelOf({ id: 'a', data: { level: 'sliver 5' } }, levels).label, '골드 5');
   assert.deepEqual(levelOf({ id: 'b', data: { level: 3 } }, levels), { label: '3', tone: 'other' });
+  assert.deepEqual(levelOf({ id: 'd', data: { level: '골드 4' } }, levels), { label: '골드 4', tone: 'gold' });
+  assert.deepEqual(levelOf({ id: 'e', data: { level: 'Platinum 2' } }, levels), { label: 'Platinum 2', tone: 'platinum' });
   assert.equal(levelOf({ id: 'c', data: { level: null } }, levels), null);
 });
