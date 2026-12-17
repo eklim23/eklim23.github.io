@@ -58,8 +58,9 @@ export function initPostFilters(root: HTMLElement) {
   const selectedTag = clear.querySelector<HTMLElement>('[data-selected-tag]')!;
   const search = root.querySelector<HTMLInputElement>('#post-search')!;
   const status = root.querySelector<HTMLElement>('[data-post-status]')!;
-  const groups = [...root.querySelectorAll<HTMLElement>('[data-post-year]')].map((section) => ({
+  const groups = [...root.querySelectorAll<HTMLElement>('[data-post-group]')].map((section) => ({
     section,
+    count: section.querySelector<HTMLElement>('[data-group-count]'),
     rows: [...section.querySelectorAll<HTMLElement>('[data-post]')].map((row) => ({
       row,
       slug: row.dataset.post!,
@@ -74,7 +75,7 @@ export function initPostFilters(root: HTMLElement) {
 
   function showResults(matches?: Set<string>) {
     let total = 0;
-    for (const { section, rows } of groups) {
+    for (const { section, count, rows } of groups) {
       let visible = 0;
       for (const { row, slug, topic, tags } of rows) {
         row.hidden = Boolean(
@@ -85,6 +86,7 @@ export function initPostFilters(root: HTMLElement) {
         if (!row.hidden) visible++;
       }
       section.hidden = visible === 0;
+      if (count) count.textContent = String(visible);
       total += visible;
     }
     status.textContent = total === 0 && groups.length ? '조건에 맞는 글이 없습니다.' : '';

@@ -1,18 +1,24 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import WriteupRow from './WriteupRow.astro';
+import { topics, type Topic } from '../data/site';
 
 interface Props {
   posts: CollectionEntry<'writeups'>[];
 }
 const { posts } = Astro.props;
 
-const years = Map.groupBy(posts, (post) => post.data.date.getUTCFullYear());
+// 노션 보드처럼 주제별로 묶는다. 묶음 순서는 site.ts 의 topics 순서.
+const byTopic = Map.groupBy(posts, (post) => post.data.topic);
+const groups = (Object.keys(topics) as Topic[]).flatMap((key) => {
+  const entries = byTopic.get(key);
+  return entries ? [{ key, ...topics[key], entries }] : [];
+});
 ---
 
-{[...years].map(([year, entries]) => (
-  <section class="post-year" data-post-year aria-label={String(year)}>
-    <h2>{year}</h2>
+{groups.map(({ key, label, color, entries }) => (
+  <section class="post-group" data-post-group aria-labelledby={`group-${key}`} style={`--topic-color:${color}`}>
+    <h2 id={`group-${key}`}>{label} <span data-group-count>{entries.length}</span></h2>
     <ul>
       {entries.map((entry) => <WriteupRow entry={entry} />)}
     </ul>
@@ -20,19 +26,36 @@ const years = Map.groupBy(posts, (post) => post.data.date.getUTCFullYear());
 ))}
 
 <style>
-  .post-year {
-    margin-top: 28px;
+  .post-group {
+    margin-top: 32px;
+  }
+  .post-group[hidden] {
+    display: none;
   }
   h2 {
-    margin: 0;
-    padding-bottom: 6px;
-    border-bottom: 1px solid #e7e6e3;
-    color: #696762;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 650;
+  }
+  h2::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--topic-color);
+  }
+  h2 span {
+    color: #91918e;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
   }
   ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px;
     padding: 0;
     margin: 0;
     list-style: none;
