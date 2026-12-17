@@ -13,6 +13,7 @@ export default defineConfig({
   redirects: {
     '/writeups/': '/posts/',
     '/writeups/[...slug]': '/posts/[...slug]',
+    '/posts/counting-book-page-digits': '/posts/boj-1019-book-page/',
   },
   prefetch: { prefetchAll: true },
   markdown: {
