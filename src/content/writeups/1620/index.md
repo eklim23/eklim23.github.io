@@ -12,7 +12,7 @@ link: https://acmicpc.net/problem/1620
 draft: false
 ---
 
-![](https://file.notion.com/f/f/10613bd4-9f1d-81e8-9319-000370f446bf/2d60c83a-19ff-4b81-a950-c6c19f8ece3c/image.png?table=block\&id=43813bd4-9f1d-80d7-b68c-ef64f06a45aa\&spaceId=10613bd4-9f1d-81e8-9319-000370f446bf\&expirationTimestamp=1797494400000\&signature=MNtH0U0rSZbNLzKkrjzVDLKa392e3ruVJDS6kwnIFuk)
+![](./image-1.png)
 
 ### 난독 이슈
 
@@ -33,11 +33,11 @@ draft: false
 
 1. 단순 array만 쓴다? 뭐 숫자 찾는건 쉽지만 문자 찾는 경우 운 없으면 100,000까지 가야한다. 시간이 널널한가? 직감이 아니라고 해준다. 시간복잡도\[ 조회에 O(N), 질의 갯수 O(M) 합쳐서 O(NM)
 
-   ![](https://file.notion.com/f/f/10613bd4-9f1d-81e8-9319-000370f446bf/6293eb7c-da9b-464d-8f5c-0a47d3433be4/image.png?table=block\&id=43813bd4-9f1d-801c-94b3-eb8888a8f006\&spaceId=10613bd4-9f1d-81e8-9319-000370f446bf\&expirationTimestamp=1797494400000\&signature=Y-WT2pVNR0oM322CBNqEv2tuMaicOnLr_03_jNWk2yg)
+   ![](./image-2.png)
 
 1) 뭔가 다른 구조가 있을것이다. 이름, 번호가 주어졌을 때 상수시간 안에 찾을 수 있는 자료구조가 필요하다.
 
-   ![](https://file.notion.com/f/f/10613bd4-9f1d-81e8-9319-000370f446bf/7d29c08a-0e91-4f36-b7be-280d34d01fc5/image.png?table=block\&id=43813bd4-9f1d-80c4-838d-eb7ae1849ab3\&spaceId=10613bd4-9f1d-81e8-9319-000370f446bf\&expirationTimestamp=1797494400000\&signature=Tb__zDP_RrJqyaRE8zsqwg5HDmRsLTvvQIVHmN_5ts4)
+   ![](./image-3.png)
 
 파이썬을 쓸 예정이니 `dict` 를 사용하자
 

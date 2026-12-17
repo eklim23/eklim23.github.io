@@ -24,10 +24,7 @@ const KIND_LABEL: Record<Kind, string> = { writeups: '라이트업', projects: '
 const PUBLIC_DIR: Record<Kind, string> = { writeups: '/posts/', projects: '/projects/' };
 const publicHref = (kind: Kind, slug: string) => `${PUBLIC_DIR[kind]}${slug}/`;
 const topicKey = (value: string): Topic => Object.hasOwn(topics, value) ? value as Topic : 'etc';
-const NEW_BODY: Record<Kind, string> = {
-  writeups: '## 문제\n\n\n\n## 분석\n\n\n\n## 풀이\n\n\n\n## 정리\n\n',
-  projects: '## 개요\n\n\n\n## 구조\n\n\n\n## 구현\n\n\n\n## 정리\n\n',
-};
+const NEW_BODY: Record<Kind, string> = { writeups: '', projects: '' };
 
 interface ListItem {
   kind: Kind;
