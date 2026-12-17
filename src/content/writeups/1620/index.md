@@ -4,7 +4,7 @@ description: 피카피카
 platform: Solved.ac
 category: web
 topic: algorithm
-level: sliver 5
+level: Silver 5
 date: 2026-12-17
 tags:
   - data Structure
