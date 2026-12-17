@@ -4,6 +4,7 @@ import Article from '../../layouts/Article.astro';
 import { categories, series, stages, topics } from '../../data/site';
 import { getWriteups, formatDate, postHref } from '../../data/content';
 import { markdownText } from '../../data/markdown-text';
+import { getLevels, levelOf } from '../../data/levels';
 
 export async function getStaticPaths() {
   const all = await getWriteups();
@@ -31,6 +32,7 @@ const { entry, newer, older, related, place } = Astro.props;
 const { Content, headings } = await render(entry);
 const d = entry.data;
 const topic = topics[d.topic];
+const level = levelOf(entry, await getLevels());
 const minutes = Math.max(1, Math.ceil(Array.from(markdownText(entry.body)).length / 500));
 
 const meta = [
@@ -41,7 +43,7 @@ const meta = [
   { label: '완성도', value: `${stages[d.stage].icon} ${stages[d.stage].label}` },
   { label: 'Platform', value: d.platform, href: d.link ?? undefined },
   ...(d.topic === 'ctf' ? [{ label: 'Category', value: categories[d.category] }] : []),
-  ...(d.level != null && d.level !== '' ? [{ label: 'Level', value: String(d.level) }] : []),
+  ...(level ? [{ label: 'Level', value: level.label }] : []),
   { label: 'Date', value: `${formatDate(d.date)} · ${minutes}분 읽기` },
   ...(d.tags.length ? [{ label: 'Tags', value: d.tags }] : []),
 ];

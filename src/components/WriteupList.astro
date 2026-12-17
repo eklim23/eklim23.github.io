@@ -3,11 +3,14 @@ import type { CollectionEntry } from 'astro:content';
 import { series, stages, topics } from '../data/site';
 import { formatDate, postHref, tagHref } from '../data/content';
 import { bojName, bojNumber, groupBySeries } from '../data/series';
+import { getLevels, levelOf } from '../data/levels';
 
 interface Props {
   posts: CollectionEntry<'writeups'>[];
 }
 const { posts } = Astro.props;
+
+const levels = await getLevels();
 
 // 처음에 보여 줄 개수. 나머지는 '나머지 n개'를 눌러 펼친다.
 const SHOW = { table: 8, list: 6 };
@@ -35,11 +38,12 @@ const short = (d: Date) => formatDate(d).slice(2);
     {g.parts.map((rows, part) => {
       const body = g.table ? (
         <table class="boj">
-          <colgroup><col class="c-num" /><col /><col class="c-tags" /><col class="c-date" /></colgroup>
-          {part === 0 && <thead><tr><th scope="col">번호</th><th scope="col">문제</th><th scope="col">태그</th><th scope="col">날짜</th></tr></thead>}
+          <colgroup><col class="c-num" /><col /><col class="c-tier" /><col class="c-tags" /><col class="c-date" /></colgroup>
+          {part === 0 && <thead><tr><th scope="col">번호</th><th scope="col">문제</th><th scope="col">티어</th><th scope="col">태그</th><th scope="col">날짜</th></tr></thead>}
           <tbody>
             {rows.map((e) => {
               const num = bojNumber(e.id, e.data.link);
+              const lv = levelOf(e, levels);
               return (
                 <tr data-post={e.id} data-topic={e.data.topic} data-stage={e.data.stage} data-tags={JSON.stringify(e.data.tags)}>
                   <td class="num">{num}</td>
@@ -47,6 +51,7 @@ const short = (d: Date) => formatDate(d).slice(2);
                     <span class="stage" role="img" aria-label={stages[e.data.stage].label} title={stages[e.data.stage].label}>{stages[e.data.stage].icon}</span>
                     <a href={postHref(e.id)}>{bojName(e.data.title, num)}</a>
                   </td>
+                  <td>{lv && <span class={`tier tier-${lv.tone}`}>{lv.label}</span>}</td>
                   <td class="tags">{e.data.tags.slice(0, 2).map((t) => <a href={tagHref(t)} data-post-tag={t}>{t}</a>)}</td>
                   <td class="date"><time datetime={e.data.date.toISOString().slice(0, 10)}>{short(e.data.date)}</time></td>
                 </tr>
@@ -60,6 +65,7 @@ const short = (d: Date) => formatDate(d).slice(2);
             <li data-post={e.id} data-topic={e.data.topic} data-stage={e.data.stage} data-tags={JSON.stringify(e.data.tags)}>
               <span class="stage" role="img" aria-label={stages[e.data.stage].label} title={stages[e.data.stage].label}>{stages[e.data.stage].icon}</span>
               <a href={postHref(e.id)}>{e.data.title}{e.data.draft && ' (임시 글)'}</a>
+              {(() => { const lv = levelOf(e, levels); return lv && <span class={`tier tier-${lv.tone}`}>{lv.label}</span>; })()}
               <time datetime={e.data.date.toISOString().slice(0, 10)}>{short(e.data.date)}</time>
             </li>
           ))}
@@ -178,6 +184,30 @@ const short = (d: Date) => formatDate(d).slice(2);
   .c-date {
     width: 76px;
   }
+  .c-tier {
+    width: 96px;
+  }
+  /* 티어 색은 solved.ac 를 따른다 */
+  .tier {
+    flex: none;
+    margin-left: 8px;
+    padding: 0 7px;
+    border-radius: 4px;
+    background: #f1f1ef;
+    color: #696762;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .boj .tier {
+    margin-left: 0;
+  }
+  .tier-bronze { color: #ad5600; background: #fbeee2; }
+  .tier-silver { color: #435f7a; background: #ecf1f6; }
+  .tier-gold { color: #c47f00; background: #fdf4dc; }
+  .tier-platinum { color: #12a37a; background: #e3f8f1; }
+  .tier-diamond { color: #0093d1; background: #e0f4fd; }
+  .tier-ruby { color: #e0004f; background: #fde4ee; }
   .boj th {
     padding: 8px 4px 6px;
     color: #91918e;
@@ -229,7 +259,7 @@ const short = (d: Date) => formatDate(d).slice(2);
     }
     /* 칸을 빼면 고정 폭 표의 칸 순서가 밀리므로, 칸은 두고 폭만 0으로 */
     .boj .tags,
-    .boj th:nth-child(3) {
+    .boj th:nth-child(4) {
       visibility: hidden;
       padding: 0;
     }
