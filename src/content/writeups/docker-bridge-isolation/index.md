@@ -6,6 +6,8 @@ platform: "Study Notes"
 category: misc
 topic: network
 tags: ["Docker","네트워크"]
+series: linux
+stage: evergreen
 draft: false
 ---
 

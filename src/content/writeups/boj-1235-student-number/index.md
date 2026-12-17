@@ -8,6 +8,8 @@ level:
 date: 2024-12-07
 tags: [문자열, 집합]
 link: https://www.acmicpc.net/problem/1235
+series: boj
+stage: seedling
 draft: false
 ---
 

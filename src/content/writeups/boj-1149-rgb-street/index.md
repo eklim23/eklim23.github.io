@@ -8,6 +8,8 @@ level:
 date: 2026-12-10
 tags: [다이나믹 프로그래밍]
 link: https://www.acmicpc.net/problem/1149
+series: boj
+stage: seedling
 draft: false
 ---
 

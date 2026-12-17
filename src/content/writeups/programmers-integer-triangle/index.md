@@ -8,6 +8,8 @@ level:
 date: 2026-08-15
 tags: [DP]
 link: https://school.programmers.co.kr/learn/courses/30/lessons/43105
+series: algo
+stage: seedling
 draft: false
 ---
 

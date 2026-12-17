@@ -6,6 +6,8 @@ platform: "Study Notes"
 category: misc
 topic: dev
 tags: ["백엔드","설계","Python"]
+series: java
+stage: evergreen
 draft: false
 ---
 

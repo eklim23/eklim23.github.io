@@ -5,6 +5,8 @@ date: 2026-12-11
 platform: "Study Notes"
 category: web
 topic: security
+series: websec
+stage: evergreen
 draft: false
 ---
 

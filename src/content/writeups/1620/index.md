@@ -9,6 +9,8 @@ date: 2026-12-17
 tags:
   - data Structure
 link: https://acmicpc.net/problem/1620
+series: boj
+stage: seedling
 draft: false
 ---
 

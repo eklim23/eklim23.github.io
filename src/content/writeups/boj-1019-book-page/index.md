@@ -8,6 +8,8 @@ level:
 date: 2026-12-12
 tags: [수학]
 link: https://www.acmicpc.net/problem/1019
+series: boj
+stage: seedling
 draft: false
 ---
 

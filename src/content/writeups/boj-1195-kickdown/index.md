@@ -8,6 +8,8 @@ level:
 date: 2025-09-22
 tags: [브루트포스, 구현]
 link: https://www.acmicpc.net/problem/1195
+series: boj
+stage: seedling
 draft: false
 ---
 

@@ -8,6 +8,8 @@ level:
 date: 2023-04-19
 tags: [그리디, 우선순위 큐]
 link: https://www.acmicpc.net/problem/11000
+series: boj
+stage: seedling
 draft: false
 ---
 

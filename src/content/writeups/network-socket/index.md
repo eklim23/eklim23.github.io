@@ -8,6 +8,8 @@ level:
 date: 2026-09-27
 tags: ["소켓", "Winsock", "C"]
 link:
+series: network
+stage: seedling
 draft: false
 ---
 

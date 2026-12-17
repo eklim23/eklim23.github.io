@@ -8,6 +8,8 @@ level:
 date: 2026-08-16
 tags: [백트래킹]
 link:
+series: algo
+stage: seedling
 draft: false
 ---
 

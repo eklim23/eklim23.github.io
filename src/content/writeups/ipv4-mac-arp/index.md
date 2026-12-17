@@ -6,6 +6,8 @@ platform: "Study Notes"
 category: misc
 topic: network
 tags: ["네트워크","IPv4","ARP"]
+series: network
+stage: evergreen
 draft: false
 ---
 

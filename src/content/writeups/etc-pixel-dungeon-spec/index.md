@@ -8,6 +8,8 @@ level:
 date: 2023-10-12
 tags: [게임 분석, 기능명세서]
 link:
+series: misc
+stage: seedling
 draft: false
 ---
 

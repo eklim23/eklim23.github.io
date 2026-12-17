@@ -6,6 +6,8 @@ platform: "Study Notes"
 category: misc
 topic: dev
 tags: ["C","프로그래밍 기초"]
+series: c-os
+stage: evergreen
 draft: false
 ---
 

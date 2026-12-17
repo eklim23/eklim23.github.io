@@ -8,6 +8,8 @@ level:
 date: 2026-12-06
 tags: [DP]
 link: https://www.acmicpc.net/problem/2579
+series: boj
+stage: seedling
 draft: false
 ---
 

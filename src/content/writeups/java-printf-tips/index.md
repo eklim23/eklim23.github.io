@@ -8,6 +8,8 @@ level:
 date: 2022-12-20
 tags: [자바, printf]
 link:
+series: java
+stage: seedling
 draft: false
 ---
 

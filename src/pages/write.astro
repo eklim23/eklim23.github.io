@@ -513,7 +513,8 @@
   }
   .prop input[type='text'],
   .prop input[type='url'],
-  .prop input[type='date'] {
+  .prop input[type='date'],
+  .prop select {
     width: 100%;
     height: 30px;
     padding: 0 8px;
@@ -523,7 +524,9 @@
     outline: none;
   }
   .prop input:hover,
-  .prop input:focus {
+  .prop input:focus,
+  .prop select:hover,
+  .prop select:focus {
     background: var(--hover);
   }
   .prop input::placeholder {

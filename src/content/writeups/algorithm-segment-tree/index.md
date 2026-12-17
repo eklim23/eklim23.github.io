@@ -8,6 +8,8 @@ level:
 date: 2025-12-31
 tags: [세그먼트 트리, 자료구조]
 link:
+series: algo
+stage: seedling
 draft: false
 ---
 

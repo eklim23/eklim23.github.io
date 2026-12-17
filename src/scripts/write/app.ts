@@ -1,6 +1,6 @@
 import { Crepe } from '@milkdown/crepe';
 import { insert } from '@milkdown/kit/utils';
-import { categories, topics, type Topic } from '../../data/site';
+import { categories, series, stages, topics, type Topic } from '../../data/site';
 import {
   CONTENT,
   checkToken,
@@ -249,6 +249,8 @@ const ICON: Record<string, string> = {
   date: '◷',
   tags: '≡',
   link: '↗',
+  series: '▤',
+  stage: '✿',
   description: '¶',
   slug: '/',
   period: '◷',
@@ -286,7 +288,15 @@ function renderProps() {
       ([k, label]) =>
         `<button type="button" class="chip-opt" data-cat="${k}" data-category="${k}" aria-pressed="${m.category === k}">${label}</button>`,
     ).join('');
+    const seriesOptions = [['', '모음 없음'], ...Object.entries(series).map(([k, s]) => [k, s.label])]
+      .map(([k, label]) => `<option value="${k}" ${m.series === k ? 'selected' : ''}>${esc(label)}</option>`)
+      .join('');
+    const stageChips = Object.entries(stages).map(
+      ([k, s]) => `<button type="button" class="chip-opt" data-stage="${k}" aria-pressed="${m.stage === k}">${s.icon} ${s.label}</button>`,
+    ).join('');
     html =
+      row('series', '모음', `<select data-prop="series" aria-label="모음">${seriesOptions}</select>`) +
+      row('stage', '완성도', `<div class="chips" role="group" aria-label="완성도">${stageChips}</div>`) +
       row('topic', '주제', `<div class="chips" role="group" aria-label="주제">${topicChips}</div>`) +
       row('category', '분야', `<div class="chips" role="group" aria-label="분야">${chips}</div>`, topic !== 'ctf') +
       row('platform', '플랫폼', text('platform', 'Dreamhack')) +
@@ -359,9 +369,11 @@ $('[data-props]').addEventListener('input', (e) => {
 });
 
 $('[data-props]').addEventListener('click', (e) => {
-  const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-topic], [data-category]');
+  const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-topic], [data-category], [data-stage]');
   if (!chip || !cur) return;
-  if (chip.dataset.topic) {
+  if (chip.dataset.stage) {
+    cur.meta.stage = chip.dataset.stage;
+  } else if (chip.dataset.topic) {
     cur.meta.topic = chip.dataset.topic;
     $('[data-category]').closest<HTMLElement>('.prop')!.hidden = cur.meta.topic !== 'ctf';
   } else {

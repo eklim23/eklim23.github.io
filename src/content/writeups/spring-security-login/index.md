@@ -8,6 +8,8 @@ level:
 date: 2025-09-24
 tags: [스프링, Spring Security, 로그인]
 link:
+series: java
+stage: seedling
 draft: false
 ---
 

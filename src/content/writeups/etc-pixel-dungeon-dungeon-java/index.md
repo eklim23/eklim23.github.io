@@ -8,6 +8,8 @@ level:
 date: 2025-08-24
 tags: [게임 분석, 픽셀던전]
 link:
+series: misc
+stage: seedling
 draft: false
 ---
 

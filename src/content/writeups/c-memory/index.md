@@ -8,6 +8,8 @@ level:
 date: 2025-12-21
 tags: ["C", "메모리", "포인터"]
 link:
+series: c-os
+stage: seedling
 draft: false
 ---
 

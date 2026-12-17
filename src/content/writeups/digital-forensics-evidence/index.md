@@ -5,6 +5,8 @@ date: 2026-12-11
 platform: "Study Notes"
 category: forensics
 topic: security
+series: secbasic
+stage: evergreen
 draft: false
 ---
 

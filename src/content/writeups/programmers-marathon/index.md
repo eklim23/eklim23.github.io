@@ -8,6 +8,8 @@ level:
 date: 2023-03-29
 tags: [해시]
 link:
+series: algo
+stage: seedling
 draft: false
 ---
 

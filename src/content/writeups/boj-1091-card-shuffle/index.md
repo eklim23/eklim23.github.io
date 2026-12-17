@@ -8,6 +8,8 @@ level:
 date: 2026-11-22
 tags: [시뮬레이션, 구현]
 link: https://www.acmicpc.net/problem/1091
+series: boj
+stage: seedling
 draft: false
 ---
 

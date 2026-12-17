@@ -8,6 +8,8 @@ level: {{level}}
 date: {{date}}
 tags: []
 link:
+series:
+stage: seedling
 draft: true
 ---
 

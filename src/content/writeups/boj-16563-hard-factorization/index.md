@@ -8,6 +8,8 @@ level:
 date: 2025-12-07
 tags: [수학, 에라토스테네스의 체]
 link: https://www.acmicpc.net/problem/16563
+series: boj
+stage: seedling
 draft: false
 ---
 

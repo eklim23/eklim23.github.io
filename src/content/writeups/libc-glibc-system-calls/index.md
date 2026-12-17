@@ -6,6 +6,8 @@ platform: "Study Notes"
 category: misc
 topic: system
 tags: ["Linux","C","운영체제"]
+series: c-os
+stage: evergreen
 draft: false
 ---
 

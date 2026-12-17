@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { series, stages } from './data/site';
 
 // 글은 폴더 하나에 index.md 로 쓴다.  예) writeups/basic-bof/index.md → /posts/basic-bof/
 // 이미지는 같은 폴더에 넣고 ![설명](./image.png) 로 쓴다.
@@ -18,6 +19,9 @@ const writeups = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).nullish().transform((v) => v ?? []),
     link: z.url().nullish(),
+    // 글 모음(site.ts 의 series)과 완성도. 없으면 모음 없는 글, 메모로 본다.
+    series: z.enum(Object.keys(series) as [keyof typeof series]).nullish(),
+    stage: z.enum(Object.keys(stages) as [keyof typeof stages]).default('seedling'),
     draft: z.boolean().default(false),
   }),
 });

@@ -3,7 +3,7 @@ import type { MarkdownHeading } from 'astro';
 import Base from './Base.astro';
 import { tagHref } from '../data/content';
 
-type Meta = { label: string; value: string; href?: string; soft?: string } | { label: string; value: string[] };
+type Meta = { label: string; value: string; href?: string; internal?: boolean; soft?: string } | { label: string; value: string[] };
 type ArticleLink = { href: string; title: string };
 
 interface Props {
@@ -37,6 +37,8 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
                   <ul class="tags" aria-label={m.label}>
                     {m.value.map((tag) => <li><a class="badge" href={tagHref(tag)}>{tag}</a></li>)}
                   </ul>
+                ) : 'href' in m && m.href && m.internal ? (
+                  <a href={m.href}>{m.value}</a>
                 ) : 'href' in m && m.href ? (
                   <a href={m.href} target="_blank" rel="noopener noreferrer">{m.value} ↗</a>
                 ) : 'soft' in m && m.soft ? (
@@ -72,7 +74,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
     {related.length > 0 && (
       <section class="related" aria-labelledby="related-posts">
-        <h2 id="related-posts">같은 주제 글</h2>
+        <h2 id="related-posts">이어서 볼 글</h2>
         <ul>{related.map(({ href, title }) => <li><a href={href}>{title}</a></li>)}</ul>
       </section>
     )}

@@ -5,11 +5,11 @@ import { markdownText } from '../src/data/markdown-text.ts';
 
 test('post filters round-trip through a URL and cleared filters leave unrelated parameters alone', () => {
   const url = new URL('https://example.test/posts/?other=1#post-search');
-  const filters = { topic: 'system', tag: '프로그래밍 기초', q: '메모리 & Python' };
+  const filters = { topic: 'system', stage: 'seedling', tag: '프로그래밍 기초', q: '메모리 & Python' };
 
   assert.deepEqual(readFilters(writeFilters(url, filters)), filters);
-  assert.deepEqual(readFilters(writeFilters(url, { topic: '', tag: '', q: '' })), {
-    topic: '', tag: '', q: '',
+  assert.deepEqual(readFilters(writeFilters(url, { topic: '', stage: '', tag: '', q: '' })), {
+    topic: '', stage: '', tag: '', q: '',
   });
   assert.equal(url.search, '?other=1');
   assert.equal(url.hash, '#post-search');

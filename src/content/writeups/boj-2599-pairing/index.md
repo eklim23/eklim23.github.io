@@ -8,6 +8,8 @@ level:
 date: 2026-02-12
 tags: [못 푼 문제, 수학]
 link: https://www.acmicpc.net/problem/2599
+series: boj
+stage: seedling
 draft: false
 ---
 

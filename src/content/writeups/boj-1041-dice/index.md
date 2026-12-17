@@ -8,6 +8,8 @@ level:
 date: 2023-03-29
 tags: [수학, 그리디]
 link: https://www.acmicpc.net/problem/1041
+series: boj
+stage: seedling
 draft: false
 ---
 

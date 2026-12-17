@@ -8,6 +8,8 @@ level:
 date: 2025-08-23
 tags: [자바, 컬렉션]
 link:
+series: java
+stage: seedling
 draft: false
 ---
 

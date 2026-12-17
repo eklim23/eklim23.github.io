@@ -8,6 +8,8 @@ level:
 date: 2024-08-03
 tags: [못 푼 문제, 브루트포스]
 link: https://www.acmicpc.net/problem/1034
+series: boj
+stage: seedling
 draft: false
 ---
 

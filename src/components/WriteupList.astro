@@ -1,63 +1,240 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import WriteupRow from './WriteupRow.astro';
-import { topics, type Topic } from '../data/site';
+import { series, stages, topics } from '../data/site';
+import { formatDate, postHref, tagHref } from '../data/content';
+import { bojName, bojNumber, groupBySeries } from '../data/series';
 
 interface Props {
   posts: CollectionEntry<'writeups'>[];
 }
 const { posts } = Astro.props;
 
-// 노션 보드처럼 주제별로 묶는다. 묶음 순서는 site.ts 의 topics 순서.
-const byTopic = Map.groupBy(posts, (post) => post.data.topic);
-const groups = (Object.keys(topics) as Topic[]).flatMap((key) => {
-  const entries = byTopic.get(key);
-  return entries ? [{ key, ...topics[key], entries }] : [];
+// 처음에 보여 줄 개수. 나머지는 '나머지 n개'를 눌러 펼친다.
+const SHOW = { table: 8, list: 6 };
+
+const groups = groupBySeries(posts, Object.keys(series)).map(({ key, posts: entries }) => {
+  const info = key ? series[key as keyof typeof series] : { label: '모음 없는 글', description: '', topic: 'etc' as const };
+  const table = key === 'boj';
+  // 백준은 최근에 푼 문제부터, 나머지는 학습 순서(오래된 글부터)
+  const ordered = table ? entries.toReversed() : entries;
+  const n = table ? SHOW.table : SHOW.list;
+  const parts = [ordered.slice(0, n), ordered.slice(n)].filter((p) => p.length > 0);
+  return { key: key ?? 'none', ...info, color: topics[info.topic].color, table, parts, total: entries.length, first: n };
 });
+
+const short = (d: Date) => formatDate(d).slice(2);
 ---
 
-{groups.map(({ key, label, color, entries }) => (
-  <section class="post-group" data-post-group aria-labelledby={`group-${key}`} style={`--topic-color:${color}`}>
-    <h2 id={`group-${key}`}>{label} <span data-group-count>{entries.length}</span></h2>
-    <ul>
-      {entries.map((entry) => <WriteupRow entry={entry} />)}
-    </ul>
+{groups.map((g) => (
+  <section class="series" id={`s-${g.key}`} data-post-group style={`--topic-color:${g.color}`}>
+    <header>
+      <h2>{g.label} <span data-group-count>{g.total}</span></h2>
+      {g.description && <p>{g.description}</p>}
+    </header>
+
+    {g.parts.map((rows, part) => {
+      const body = g.table ? (
+        <table class="boj">
+          <colgroup><col class="c-num" /><col /><col class="c-tags" /><col class="c-date" /></colgroup>
+          {part === 0 && <thead><tr><th scope="col">번호</th><th scope="col">문제</th><th scope="col">태그</th><th scope="col">날짜</th></tr></thead>}
+          <tbody>
+            {rows.map((e) => {
+              const num = bojNumber(e.id, e.data.link);
+              return (
+                <tr data-post={e.id} data-topic={e.data.topic} data-stage={e.data.stage} data-tags={JSON.stringify(e.data.tags)}>
+                  <td class="num">{num}</td>
+                  <td>
+                    <span class="stage" role="img" aria-label={stages[e.data.stage].label} title={stages[e.data.stage].label}>{stages[e.data.stage].icon}</span>
+                    <a href={postHref(e.id)}>{bojName(e.data.title, num)}</a>
+                  </td>
+                  <td class="tags">{e.data.tags.slice(0, 2).map((t) => <a href={tagHref(t)} data-post-tag={t}>{t}</a>)}</td>
+                  <td class="date"><time datetime={e.data.date.toISOString().slice(0, 10)}>{short(e.data.date)}</time></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      ) : (
+        <ol class="list" start={part === 0 ? 1 : g.first + 1} style={`counter-reset: n ${part === 0 ? 0 : g.first}`}>
+          {rows.map((e) => (
+            <li data-post={e.id} data-topic={e.data.topic} data-stage={e.data.stage} data-tags={JSON.stringify(e.data.tags)}>
+              <span class="stage" role="img" aria-label={stages[e.data.stage].label} title={stages[e.data.stage].label}>{stages[e.data.stage].icon}</span>
+              <a href={postHref(e.id)}>{e.data.title}{e.data.draft && ' (임시 글)'}</a>
+              <time datetime={e.data.date.toISOString().slice(0, 10)}>{short(e.data.date)}</time>
+            </li>
+          ))}
+        </ol>
+      );
+      return part === 0 ? body : (
+        <details class="more" data-more>
+          <summary>나머지 {rows.length}개</summary>
+          {body}
+        </details>
+      );
+    })}
   </section>
 ))}
 
 <style>
-  .post-group {
-    margin-top: 32px;
+  .series {
+    margin-top: 40px;
   }
-  .post-group[hidden] {
+  .series[hidden],
+  .series [hidden] {
     display: none;
+  }
+  header {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e7e6e3;
   }
   h2 {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: 0 0 10px;
-    font-size: 15px;
-    font-weight: 650;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
   h2::before {
     content: '';
-    width: 8px;
-    height: 8px;
-    border-radius: 2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
     background: var(--topic-color);
   }
   h2 span {
     color: #91918e;
+    font-size: 14px;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
   }
-  ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 8px;
-    padding: 0;
+  header p {
+    margin: 4px 0 0 18px;
+    color: #696762;
+    font-size: 14px;
+  }
+  .stage {
+    flex: none;
+    margin-right: 8px;
+    font-size: 13px;
+  }
+  time,
+  .num,
+  .date {
+    color: #91918e;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* 번호 목록 */
+  .list {
     margin: 0;
+    padding: 0;
     list-style: none;
+  }
+  .list li {
+    counter-increment: n;
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+    padding: 9px 4px;
+    border-bottom: 1px solid #f1f0ee;
+    font-size: 15px;
+  }
+  .list li::before {
+    content: counter(n);
+    flex: none;
+    width: 30px;
+    color: #b4b3af;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .list a {
+    flex: 1;
+    min-width: 0;
+  }
+  .list time {
+    margin-left: 12px;
+  }
+
+  /* 백준 표 */
+  .boj {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .c-num {
+    width: 70px;
+  }
+  .c-tags {
+    width: 30%;
+  }
+  .c-date {
+    width: 76px;
+  }
+  .boj th {
+    padding: 8px 4px 6px;
+    color: #91918e;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+  }
+  .boj td {
+    padding: 9px 4px;
+    border-top: 1px solid #f1f0ee;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .boj .tags a {
+    display: inline-block;
+    margin-right: 4px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #eeedeb;
+    color: #5f5e5a;
+    font-size: 12px;
+  }
+  .boj .date {
+    text-align: right;
+  }
+
+  /* 펼치기 */
+  .more summary {
+    padding: 9px 4px;
+    color: #696762;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .more summary:hover {
+    color: #37352f;
+  }
+  .more[open] summary {
+    border-bottom: 1px solid #f1f0ee;
+  }
+  /* 거르는 동안엔 '나머지 n개' 제목 없이 결과만 이어 보인다 */
+  :global(.is-filtering) .more > summary {
+    display: none;
+  }
+
+  @media (max-width: 600px) {
+    .c-tags {
+      width: 0;
+    }
+    /* 칸을 빼면 고정 폭 표의 칸 순서가 밀리므로, 칸은 두고 폭만 0으로 */
+    .boj .tags,
+    .boj th:nth-child(3) {
+      visibility: hidden;
+      padding: 0;
+    }
+    .c-num {
+      width: 54px;
+    }
   }
 </style>

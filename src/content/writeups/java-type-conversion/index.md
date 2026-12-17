@@ -8,6 +8,8 @@ level:
 date: 2023-04-13
 tags: [자바, 형변환]
 link:
+series: java
+stage: seedling
 draft: false
 ---
 

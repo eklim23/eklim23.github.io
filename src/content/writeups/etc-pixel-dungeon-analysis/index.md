@@ -8,6 +8,8 @@ level:
 date: 2026-03-31
 tags: [게임 분석, 로그라이크]
 link:
+series: misc
+stage: seedling
 draft: false
 ---
 

@@ -8,6 +8,8 @@ level:
 date: 2023-05-31
 tags: [BFS, 시뮬레이션]
 link: https://www.acmicpc.net/problem/16236
+series: boj
+stage: seedling
 draft: false
 ---
 

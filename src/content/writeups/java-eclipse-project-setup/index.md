@@ -8,6 +8,8 @@ level:
 date: 2022-12-16
 tags: [자바, 이클립스]
 link:
+series: java
+stage: seedling
 draft: false
 ---
 

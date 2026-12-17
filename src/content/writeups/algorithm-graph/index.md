@@ -8,6 +8,8 @@ level:
 date: 2026-04-24
 tags: [그래프, 자료구조]
 link:
+series: algo
+stage: seedling
 draft: false
 ---
 

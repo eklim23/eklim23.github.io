@@ -8,6 +8,8 @@ level:
 date: 2026-02-25
 tags: [구현, 브루트포스]
 link: https://www.acmicpc.net/problem/2659
+series: boj
+stage: seedling
 draft: false
 ---
 

@@ -6,6 +6,8 @@ platform: "Study Notes"
 category: web
 topic: network
 tags: ["HTTP","MIME"]
+series: network
+stage: evergreen
 draft: false
 ---
 

@@ -8,6 +8,8 @@ level:
 date: 2025-11-24
 tags: [구현, 그리디, 문자열]
 link: https://www.acmicpc.net/problem/2810
+series: boj
+stage: seedling
 draft: false
 ---
 

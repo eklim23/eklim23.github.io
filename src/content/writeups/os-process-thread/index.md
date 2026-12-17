@@ -8,6 +8,8 @@ level:
 date: 2026-09-27
 tags: ["운영체제", "프로세스", "스레드"]
 link:
+series: c-os
+stage: seedling
 draft: false
 ---
 

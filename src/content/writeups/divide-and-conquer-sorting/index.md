@@ -6,6 +6,8 @@ platform: "Study Notes"
 category: misc
 topic: algorithm
 tags: ["알고리즘","정렬","Python"]
+series: algo
+stage: evergreen
 draft: false
 ---
 

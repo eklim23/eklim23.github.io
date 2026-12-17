@@ -8,6 +8,8 @@ level:
 date: 2026-04-19
 tags: [트리, 자료구조]
 link:
+series: algo
+stage: seedling
 draft: false
 ---
 

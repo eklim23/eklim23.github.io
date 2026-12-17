@@ -14,6 +14,8 @@ export interface Meta {
   level: string;
   tags: string[];
   link: string;
+  series: string;
+  stage: string;
   // 프로젝트
   period: string;
   role: string;
@@ -36,6 +38,8 @@ export const emptyMeta = (): Meta => ({
   level: '',
   tags: [],
   link: '',
+  series: '',
+  stage: 'seedling',
   period: '',
   role: '',
   stack: [],
@@ -63,6 +67,8 @@ export function parsePost(source: string): { meta: Meta; body: string } {
     level: str(data.level),
     tags: list(data.tags),
     link: str(data.link),
+    series: str(data.series),
+    stage: str(data.stage) || 'seedling',
     period: str(data.period),
     role: str(data.role),
     stack: list(data.stack),
@@ -79,7 +85,7 @@ export function parsePost(source: string): { meta: Meta; body: string } {
 export function serializePost(kind: Kind, meta: Meta, body: string) {
   const keys =
     kind === 'writeups'
-      ? (['title', 'description', 'platform', 'category', 'topic', 'level', 'date', 'tags', 'link', 'draft'] as const)
+      ? (['title', 'description', 'platform', 'category', 'topic', 'level', 'date', 'tags', 'link', 'series', 'stage', 'draft'] as const)
       : (['title', 'description', 'date', 'period', 'role', 'stack', 'repo', 'demo', 'featured', 'draft'] as const);
   const data: Record<string, unknown> = {};
   for (const k of keys) {

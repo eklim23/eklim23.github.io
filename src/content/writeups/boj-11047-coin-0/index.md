@@ -8,6 +8,8 @@ level:
 date: 2023-03-29
 tags: [그리디]
 link: https://www.acmicpc.net/problem/11047
+series: boj
+stage: seedling
 draft: false
 ---
 

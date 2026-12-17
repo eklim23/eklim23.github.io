@@ -8,6 +8,8 @@ level:
 date: 2026-10-23
 tags: [오픽, 영어]
 link:
+series: misc
+stage: seedling
 draft: false
 ---
 

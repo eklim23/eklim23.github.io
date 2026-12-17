@@ -8,6 +8,8 @@ level:
 date: 2025-12-06
 tags: [브루트포스]
 link: https://www.acmicpc.net/problem/1639
+series: boj
+stage: seedling
 draft: false
 ---
 

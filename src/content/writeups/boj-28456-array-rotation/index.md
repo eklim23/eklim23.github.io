@@ -8,6 +8,8 @@ level:
 date: 2026-02-18
 tags: [구현, 배열]
 link: https://www.acmicpc.net/problem/28456
+series: boj
+stage: seedling
 draft: false
 ---
 

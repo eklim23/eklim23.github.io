@@ -8,6 +8,8 @@ level:
 date: 2023-04-13
 tags: [BFS, DFS, 그래프 탐색]
 link: https://www.acmicpc.net/problem/2667
+series: boj
+stage: seedling
 draft: false
 ---
 

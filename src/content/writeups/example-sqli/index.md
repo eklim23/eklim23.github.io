@@ -6,6 +6,8 @@ category: web
 topic: ctf
 level: 1
 date: 2026-11-10
+series: ctf
+stage: evergreen
 draft: true
 ---
 

@@ -8,6 +8,8 @@ level:
 date: 2023-04-11
 tags: [BFS, DFS, 그래프 탐색]
 link:
+series: algo
+stage: seedling
 draft: false
 ---
 

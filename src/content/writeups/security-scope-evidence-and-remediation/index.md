@@ -5,6 +5,8 @@ date: 2026-12-11
 platform: "Study Notes"
 category: misc
 topic: security
+series: secbasic
+stage: evergreen
 draft: false
 ---
 

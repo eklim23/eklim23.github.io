@@ -6,6 +6,8 @@ platform: "Study Notes"
 category: misc
 topic: algorithm
 tags: ["자료구조","힙","Python"]
+series: algo
+stage: evergreen
 draft: false
 ---
 

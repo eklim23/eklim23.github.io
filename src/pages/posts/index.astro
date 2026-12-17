@@ -1,77 +1,132 @@
 ---
 import PostIndex from '../../layouts/PostIndex.astro';
 import WriteupList from '../../components/WriteupList.astro';
-import { topics } from '../../data/site';
-import { getWriteups, groupByTag } from '../../data/content';
+import { series, stages, topics } from '../../data/site';
+import { getWriteups, groupByTag, formatDate, postHref } from '../../data/content';
 
 const posts = await getWriteups();
-const counts = Map.groupBy(posts, (post) => post.data.topic);
-const tabs = Object.entries(topics).flatMap(([key, topic]) => {
-  const count = counts.get(key as keyof typeof topics)?.length;
-  return count ? [{ key, ...topic, count }] : [];
+const counts = Map.groupBy(posts, (post) => post.data.series ?? 'none');
+const jumps = Object.entries(series).flatMap(([key, s]) => {
+  const count = counts.get(key as keyof typeof series)?.length;
+  return count ? [{ key, label: s.label, color: topics[s.topic].color, count }] : [];
 });
 const tags = [...groupByTag(posts).keys()].sort((a, b) => a.localeCompare(b, 'ko'));
+const recent = posts.slice(0, 5);
 ---
 
 <PostIndex title="글">
   <div data-posts>
+    <nav class="jumps" aria-label="모음">
+      {jumps.map((j) => (
+        <a href={`#s-${j.key}`} style={`--topic-color:${j.color}`}>{j.label} <span>{j.count}</span></a>
+      ))}
+    </nav>
+
     <div data-post-controls hidden>
-      <div class="topics" role="group" aria-label="주제">
-        <button type="button" data-filter-topic="" aria-pressed="true">전체 <span>{posts.length}</span></button>
-        {tabs.map(({ key, label, color, soft, count }) => (
-          <button type="button" data-filter-topic={key} aria-pressed="false" style={`--topic-color:${color};--topic-soft:${soft}`}>
-            {label} <span>{count}</span>
-          </button>
-        ))}
-      </div>
       <div class="filters" role="search">
+        <div class="stages" role="group" aria-label="완성도">
+          <button type="button" data-filter-stage="" aria-pressed="true">전체</button>
+          {Object.entries(stages).map(([key, s]) => (
+            <button type="button" data-filter-stage={key} aria-pressed="false">{s.icon} {s.label}</button>
+          ))}
+        </div>
         <select data-filter-tag aria-label="태그 필터">
           <option value="">태그 필터</option>
           {tags.map((tag) => <option value={tag}>{tag}</option>)}
         </select>
-        <button class="selected-tag" type="button" data-clear-tag hidden>
+        <button class="chip" type="button" data-clear-tag hidden>
           <span data-selected-tag></span> <span aria-hidden="true">×</span>
         </button>
+        <button class="chip" type="button" data-clear-topic hidden>
+          {Object.entries(topics).map(([key, t]) => <span data-topic-label={key} hidden>{t.label}</span>)}
+          <span aria-hidden="true">×</span>
+        </button>
         <input type="search" id="post-search" aria-label="글 검색" placeholder="글 검색" />
-        <a href="/tags/">태그 전체</a>
       </div>
+      <p class="legend">🌱 메모: 노션에 적어 둔 원문 그대로 · 🌲 정리: 다듬어 다시 쓴 글</p>
     </div>
     <p role="status" data-post-status></p>
+
+    <section class="recent" data-post-recent aria-labelledby="recent-title">
+      <h2 id="recent-title">최근 업데이트</h2>
+      <ul>
+        {recent.map((e) => {
+          const s = e.data.series ? series[e.data.series] : null;
+          return (
+            <li>
+              <span role="img" aria-label={stages[e.data.stage].label}>{stages[e.data.stage].icon}</span>
+              <a href={postHref(e.id)}>{e.data.title}</a>
+              {s && <a class="in" href={`#s-${e.data.series}`}>{s.label}</a>}
+              <time datetime={e.data.date.toISOString().slice(0, 10)}>{formatDate(e.data.date).slice(5)}</time>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
     <WriteupList posts={posts} />
     {posts.length === 0 && <p>아직 글이 없습니다.</p>}
   </div>
 </PostIndex>
 
 <style>
-  .topics,
+  .jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .jumps a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #f4f3f1;
+    font-size: 14px;
+  }
+  .jumps a::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--topic-color);
+  }
+  .jumps a:hover {
+    background: #eae9e6;
+  }
+  .jumps span,
+  .legend,
+  [data-post-status] {
+    color: #91918e;
+    font-size: 13px;
+  }
+  .jumps span {
+    font-variant-numeric: tabular-nums;
+  }
   .filters {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
   }
-  .topics {
-    margin-bottom: 14px;
+  .stages {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 7px;
+    background: #f1f1ef;
   }
-  .topics button {
+  .stages button {
     padding: 5px 10px;
-    border-radius: 6px;
-    background: var(--topic-soft, #f1f1ef);
-    font-size: 14px;
-  }
-  .topics button[aria-pressed='true'] {
-    box-shadow: inset 0 -2px var(--topic-color, #37352f);
-    font-weight: 650;
-  }
-  .topics span,
-  .filters a,
-  [data-post-status] {
-    color: #696762;
+    border-radius: 5px;
     font-size: 13px;
+    color: #696762;
   }
-  .topics span {
-    margin-left: 2px;
-    font-variant-numeric: tabular-nums;
+  .stages button[aria-pressed='true'] {
+    background: #fff;
+    color: #37352f;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
   }
   .filters input,
   .filters select {
@@ -89,22 +144,74 @@ const tags = [...groupByTag(posts).keys()].sort((a, b) => a.localeCompare(b, 'ko
     width: 132px;
   }
   .filters input {
-    flex: 1 1 126px;
+    flex: 1 1 140px;
     scroll-margin-top: 112px;
   }
-  .filters a:hover {
-    text-decoration: underline;
-  }
-  .selected-tag {
+  .chip {
     padding: 4px 10px;
     border-radius: 999px;
     background: #eeedeb;
     font-size: 13px;
+  }
+  .chip[hidden],
+  .chip [hidden] {
+    display: none;
+  }
+  .legend {
+    margin: 10px 0 0;
   }
   [data-post-status] {
     margin: 0;
   }
   [data-post-status]:not(:empty) {
     margin-top: 12px;
+  }
+  .recent {
+    margin-top: 28px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: #f7f6f3;
+  }
+  .recent[hidden] {
+    display: none;
+  }
+  .recent h2 {
+    margin: 0 0 6px;
+    color: #696762;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .recent ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .recent li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 5px 0;
+    font-size: 15px;
+  }
+  .recent li > a:first-of-type {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .recent .in {
+    flex: none;
+    color: #91918e;
+    font-size: 13px;
+  }
+  .recent time {
+    flex: none;
+    margin-left: auto;
+    color: #91918e;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .recent a:hover {
+    text-decoration: underline;
   }
 </style>

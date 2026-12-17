@@ -8,6 +8,8 @@ level:
 date: 2026-01-31
 tags: [그리디, 수학]
 link: https://www.acmicpc.net/problem/1105
+series: boj
+stage: seedling
 draft: false
 ---
 

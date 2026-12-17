@@ -8,6 +8,8 @@ level:
 date: 2026-09-27
 tags: ["운영체제", "메모리", "세그먼트"]
 link:
+series: c-os
+stage: seedling
 draft: false
 ---
 

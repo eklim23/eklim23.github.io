@@ -8,6 +8,8 @@ level:
 date: 2022-12-22
 tags: [자바, Scanner]
 link:
+series: java
+stage: seedling
 draft: false
 ---
 

@@ -7,6 +7,8 @@ topic: ctf
 level: 1
 date: 2026-11-15
 tags: [bof]
+series: ctf
+stage: evergreen
 draft: true
 ---
 

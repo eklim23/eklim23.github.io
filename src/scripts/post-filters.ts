@@ -1,14 +1,16 @@
 export interface PostFilters {
   topic: string;
+  stage: string;
   tag: string;
   q: string;
 }
 
-const keys = ['topic', 'tag', 'q'] as const;
+const keys = ['topic', 'stage', 'tag', 'q'] as const;
 
 export function readFilters(url: URL): PostFilters {
   return {
     topic: url.searchParams.get('topic') ?? '',
+    stage: url.searchParams.get('stage') ?? '',
     tag: url.searchParams.get('tag') ?? '',
     q: url.searchParams.get('q') ?? '',
   };
@@ -52,12 +54,16 @@ function loadSearchIndex() {
 
 export function initPostFilters(root: HTMLElement) {
   const controls = root.querySelector<HTMLElement>('[data-post-controls]')!;
-  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-filter-topic]')];
+  const stageButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter-stage]')];
   const select = root.querySelector<HTMLSelectElement>('[data-filter-tag]')!;
   const clear = root.querySelector<HTMLButtonElement>('[data-clear-tag]')!;
   const selectedTag = clear.querySelector<HTMLElement>('[data-selected-tag]')!;
+  const clearTopic = root.querySelector<HTMLButtonElement>('[data-clear-topic]')!;
+  const topicLabels = [...clearTopic.querySelectorAll<HTMLElement>('[data-topic-label]')];
   const search = root.querySelector<HTMLInputElement>('#post-search')!;
   const status = root.querySelector<HTMLElement>('[data-post-status]')!;
+  const recent = root.querySelector<HTMLElement>('[data-post-recent]');
+  const more = [...root.querySelectorAll<HTMLDetailsElement>('[data-more]')];
   const groups = [...root.querySelectorAll<HTMLElement>('[data-post-group]')].map((section) => ({
     section,
     count: section.querySelector<HTMLElement>('[data-group-count]'),
@@ -65,6 +71,7 @@ export function initPostFilters(root: HTMLElement) {
       row,
       slug: row.dataset.post!,
       topic: row.dataset.topic!,
+      stage: row.dataset.stage!,
       tags: JSON.parse(row.dataset.tags!) as string[],
     })),
   }));
@@ -74,12 +81,18 @@ export function initPostFilters(root: HTMLElement) {
   let update = 0;
 
   function showResults(matches?: Set<string>) {
+    const active = Boolean(filters.topic || filters.stage || filters.tag || matches);
+    // 거르는 동안엔 접힌 '나머지'를 펼쳐 결과가 숨지 않게 하고, 다 풀면 다시 접는다.
+    for (const d of more) d.open = active;
+    root.classList.toggle('is-filtering', active);
+    if (recent) recent.hidden = active;
     let total = 0;
     for (const { section, count, rows } of groups) {
       let visible = 0;
-      for (const { row, slug, topic, tags } of rows) {
+      for (const { row, slug, topic, stage, tags } of rows) {
         row.hidden = Boolean(
           (filters.topic && topic !== filters.topic) ||
+          (filters.stage && stage !== filters.stage) ||
           (filters.tag && !tags.includes(filters.tag)) ||
           (matches && !matches.has(slug)),
         );
@@ -94,11 +107,14 @@ export function initPostFilters(root: HTMLElement) {
 
   async function apply() {
     const current = ++update;
-    for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.filterTopic === filters.topic));
+    for (const b of stageButtons) b.setAttribute('aria-pressed', String(b.dataset.filterStage === filters.stage));
     select.value = filters.tag;
     clear.hidden = !filters.tag;
     clear.setAttribute('aria-label', `${filters.tag} 태그 해제`);
     selectedTag.textContent = filters.tag;
+    clearTopic.hidden = !filters.topic;
+    for (const l of topicLabels) l.hidden = l.dataset.topicLabel !== filters.topic;
+    clearTopic.setAttribute('aria-label', '주제 필터 해제');
     if (!filters.q.trim()) {
       showResults();
       return;
@@ -131,11 +147,15 @@ export function initPostFilters(root: HTMLElement) {
   restore();
   if (location.hash === '#post-search') search.focus();
 
-  tabs.forEach((tab) => tab.addEventListener('click', () => change({ topic: tab.dataset.filterTopic! }), { signal }));
+  stageButtons.forEach((b) => b.addEventListener('click', () => change({ stage: b.dataset.filterStage! }), { signal }));
   select.addEventListener('change', () => change({ tag: select.value }), { signal });
   clear.addEventListener('click', () => {
     change({ tag: '' });
     select.focus();
+  }, { signal });
+  clearTopic.addEventListener('click', () => {
+    change({ topic: '' });
+    search.focus();
   }, { signal });
   search.addEventListener('input', () => change({ q: search.value }), { signal });
   window.addEventListener('popstate', restore, { signal });

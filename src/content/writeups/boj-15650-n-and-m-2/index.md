@@ -8,6 +8,8 @@ level:
 date: 2026-02-27
 tags: [백트래킹]
 link: https://www.acmicpc.net/problem/15650
+series: boj
+stage: seedling
 draft: false
 ---
 

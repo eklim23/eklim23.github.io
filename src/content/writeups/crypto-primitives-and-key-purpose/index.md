@@ -5,6 +5,8 @@ date: 2026-12-11
 platform: "Study Notes"
 category: crypto
 topic: security
+series: ctf
+stage: evergreen
 draft: false
 ---
 

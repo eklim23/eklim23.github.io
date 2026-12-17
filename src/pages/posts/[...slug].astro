@@ -1,32 +1,44 @@
 ---
 import { render } from 'astro:content';
 import Article from '../../layouts/Article.astro';
-import { categories, topics } from '../../data/site';
+import { categories, series, stages, topics } from '../../data/site';
 import { getWriteups, formatDate, postHref } from '../../data/content';
 import { markdownText } from '../../data/markdown-text';
 
 export async function getStaticPaths() {
   const all = await getWriteups();
+  // 이전/다음 글은 같은 모음 안에서 학습 순서(오래된 글부터)로 잇는다. 모음이 없으면 전체 날짜순.
+  const bySeries = Map.groupBy(all.toReversed(), (entry) => entry.data.series ?? null);
   const byTopic = Map.groupBy(all, (entry) => entry.data.topic);
-  return all.map((entry, i) => ({
-    params: { slug: entry.id },
-    props: {
-      entry,
-      newer: all[i - 1],
-      older: all[i + 1],
-      related: byTopic.get(entry.data.topic)!.filter((post) => post.id !== entry.id).slice(0, 4),
-    },
-  }));
+  return all.map((entry) => {
+    const chain = entry.data.series ? bySeries.get(entry.data.series)! : all.toReversed();
+    const i = chain.indexOf(entry);
+    const pool = entry.data.series ? chain.toReversed() : byTopic.get(entry.data.topic)!;
+    return {
+      params: { slug: entry.id },
+      props: {
+        entry,
+        older: chain[i - 1],
+        newer: chain[i + 1],
+        place: entry.data.series ? { index: i + 1, total: chain.length } : null,
+        related: pool.filter((post) => post.id !== entry.id).slice(0, 4),
+      },
+    };
+  });
 }
 
-const { entry, newer, older, related } = Astro.props;
+const { entry, newer, older, related, place } = Astro.props;
 const { Content, headings } = await render(entry);
 const d = entry.data;
 const topic = topics[d.topic];
 const minutes = Math.max(1, Math.ceil(Array.from(markdownText(entry.body)).length / 500));
 
 const meta = [
+  ...(d.series && place
+    ? [{ label: '모음', value: `${series[d.series].label} · ${place.index} / ${place.total}`, href: `/posts/#s-${d.series}`, internal: true }]
+    : []),
   { label: '주제', value: topic.label, soft: topic.soft },
+  { label: '완성도', value: `${stages[d.stage].icon} ${stages[d.stage].label}` },
   { label: 'Platform', value: d.platform, href: d.link ?? undefined },
   ...(d.topic === 'ctf' ? [{ label: 'Category', value: categories[d.category] }] : []),
   ...(d.level != null && d.level !== '' ? [{ label: 'Level', value: String(d.level) }] : []),

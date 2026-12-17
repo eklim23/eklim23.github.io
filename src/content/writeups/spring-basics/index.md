@@ -8,6 +8,8 @@ level:
 date: 2026-04-09
 tags: [스프링, MVC]
 link:
+series: java
+stage: seedling
 draft: false
 ---
 

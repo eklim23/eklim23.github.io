@@ -5,6 +5,8 @@ date: 2026-12-11
 platform: "Study Notes"
 category: misc
 topic: dev
+series: misc
+stage: evergreen
 draft: false
 ---
 

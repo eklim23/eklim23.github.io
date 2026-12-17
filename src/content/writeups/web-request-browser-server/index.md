@@ -5,6 +5,8 @@ date: 2026-12-11
 platform: "Study Notes"
 category: web
 topic: network
+series: network
+stage: evergreen
 draft: false
 ---
 
